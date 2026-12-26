@@ -189,13 +189,14 @@ singletons:
     fields:
       - { name: name, label: Name on the site, widget: string }
       - { name: logo, label: Logo, widget: image, required: false, hint: 'Leave empty to use the current logo. To change it, upload a light version on a transparent background.' }
-      - { name: founder, label: Founder, widget: string, required: false, hint: Shown at the foot of every page. }
+      - { name: fullName, label: Full name, widget: string, required: false, hint: Shown at the foot of every page. }
+      - { name: studio, label: Studio, widget: string, required: false }
       - { name: tagline, label: Words after the name in the browser tab, widget: string, required: false }
       - { name: location, label: Location, widget: string, required: false }
       - { name: email, label: Email, widget: string, type: email }
       - { name: phone, label: Phone, widget: string, required: false, hint: Public once you save it. Leave it empty to show no number. }
       - { name: whatsapp, label: WhatsApp number, widget: string, required: false, hint: 'With the country code, like +234. Public once you save it.' }
-      - { name: resume, label: Link to your resume, widget: string, required: false, hint: Adds a download button to the studio page. }
+      - { name: resume, label: Link to your resume, widget: string, required: false, hint: Adds a download button to the about page. }
       - name: socials
         label: Social links
         label_singular: Link
@@ -206,9 +207,7 @@ singletons:
           - { name: label, label: Name, widget: string }
           - { name: url, label: Address, widget: string, type: url }
       - { name: accent, label: Dark background, widget: color, hint: 'Behind the top of every page. Keep it near black so the words stay easy to read.' }
-      - { name: red, label: Red, widget: color, hint: 'Brand red. The illustrations, lines and buttons all use these three colours.' }
-      - { name: green, label: Green, widget: color }
-      - { name: blue, label: Blue, widget: color }
+      - { name: highlight, label: Highlight colour, widget: color, hint: 'The jagged line, the typing dot and buttons under the pointer.' }
       - { name: url, label: Website address, widget: string, type: url }
       - { name: description, label: Description for search engines, widget: text, required: false }
       - { name: shareImage, label: Image shown when the site is shared, widget: image, required: false, hint: 1200 by 630 pixels works best. }
@@ -217,7 +216,7 @@ singletons:
     icon: home
     file: content/home.json
     fields:
-      - { name: verb, label: Word after the name in the headline, widget: string, hint: 'For example "makes", as in The Design Guild makes brands.' }
+      - { name: verb, label: Word after the name in the headline, widget: string, hint: 'For example "makes", as in Haropis makes brands.' }
       - { name: button, label: Headline button, widget: string }
       - { name: workHeading, label: Work heading, widget: string }
       - { name: workText, label: Work page introduction, widget: string, required: false }
@@ -228,7 +227,7 @@ singletons:
       - { name: askText, label: Contact banner text, widget: string }
       - { name: askButton, label: Contact banner button, widget: string }
   - name: about
-    label: Studio page
+    label: About page
     icon: person
     file: content/about.json
     fields:
@@ -305,14 +304,6 @@ singletons:
               - { label: Browser and phone, value: uiux }
               - { label: Video player, value: motion }
           - { name: makes, label: Words typed in the home page headline, widget: string, hint: Up to about 16 letters fits on a phone. }
-          - name: lead
-            label: Brand colour
-            widget: select
-            options:
-              - { label: Red, value: red }
-              - { label: Green, value: green }
-              - { label: Blue, value: blue }
-            hint: Colours its lines and buttons. The picture keeps its own colours.
           - { name: text, label: One-line description, widget: string }
           - { name: heading, label: Headline on its own page, widget: string, required: false }
           - { name: about, label: Introduction on its own page, widget: text, required: false }

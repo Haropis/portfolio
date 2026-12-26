@@ -1,11 +1,11 @@
 {
-  "heading": "A design studio in Lagos",
-  "intro": "The Design Guild is the studio of Oluwapelumi Adegboyega, a digital designer and brand strategist better known as Haropis.",
+  "heading": "Hi, I'm Haropis",
+  "intro": "I'm a digital designer and brand strategist in Lagos, Nigeria. I also run The Design Guild, my design studio.",
   "portrait": "/images/about/portrait.webp",
-  "portraitAlt": "Haropis, founder of The Design Guild, smiling with arms folded",
-  "howHeading": "How we work",
-  "howText": "We start with the people who'll use the thing. For an app that means interviews, personas and flows. For a pack or a poster it means knowing where it will be seen, and from how far away.\n\nThen we sketch, build and test in rounds. You see work early, while it's still easy to change.",
-  "jobsHeading": "Haropis's experience",
+  "portraitAlt": "Haropis smiling with arms folded",
+  "howHeading": "How I work",
+  "howText": "I start with the people who'll use the thing. For an app that means interviews, personas and flows. For a pack or a poster it means knowing where it will be seen, and from how far away.\n\nThen I sketch, build and test in rounds. You see work early, while it's still easy to change.",
+  "jobsHeading": "Where I've worked",
   "jobs": [
     {
       "when": "Now",
@@ -33,7 +33,7 @@
       "where": "Interswitch Group, Lagos"
     }
   ],
-  "toolsHeading": "Tools we use",
+  "toolsHeading": "Tools I use",
   "tools": [
     "Figma",
     "Photoshop",

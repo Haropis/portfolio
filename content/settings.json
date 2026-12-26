@@ -1,8 +1,9 @@
 {
-  "name": "The Design Guild",
+  "name": "Haropis",
   "logo": "",
-  "founder": "Oluwapelumi (Haropis) Adegboyega",
-  "tagline": "design studio in Lagos",
+  "fullName": "Oluwapelumi (Haropis) Adegboyega",
+  "studio": "The Design Guild",
+  "tagline": "designer in Lagos",
   "location": "Lagos, Nigeria",
   "email": "haropis.inc@gmail.com",
   "phone": "",
@@ -27,10 +28,8 @@
     }
   ],
   "accent": "#121316",
-  "red": "#e5352b",
-  "green": "#12a150",
-  "blue": "#2f62f0",
+  "highlight": "#d3a13f",
   "url": "https://thedesignguild.xyz",
-  "description": "The Design Guild is a design studio in Lagos, Nigeria, for brands, packaging, social media, print, web and mobile interfaces, and motion.",
+  "description": "Haropis is a designer in Lagos, Nigeria, working across brands, packaging, social media, print, web and mobile interfaces, and motion.",
   "shareImage": "/images/share.png"
 }

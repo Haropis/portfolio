@@ -59,11 +59,11 @@ async function type(word, line, text, after) {
 const swap = (el, text) => { if (el.textContent === text) return; el.textContent = text; if (!still.matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); };
 
 const makeStage = (el, typed) => {
-  const toy = makeToy($('[data-toy]', el)), page = el.closest('main'), buttons = $$('[data-id]', el), word = $('[data-word]', el), line = $('[data-line]', el);
+  const toy = makeToy($('[data-toy]', el)), buttons = $$('[data-id]', el), word = $('[data-word]', el), line = $('[data-line]', el);
   return { toy, buttons, show(b) {
     buttons.forEach(o => o.setAttribute('aria-pressed', o === b));
     if (typed) type(word, line, b.dataset.makes, b.dataset.text); else { swap(word, b.dataset.name); swap(line, b.dataset.text); }
-    page.style.cssText = b.dataset.tone; toy.pose(b.dataset.pose);
+    toy.pose(b.dataset.pose);
   } };
 };
 
@@ -74,7 +74,7 @@ for (const el of $$('[data-hero]')) {
   const set = p => { playing = p; el.classList.toggle('playing', p); hold.setAttribute('aria-label', p ? 'Pause the animation' : 'Play the animation'); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
   buttons.forEach((b, i) => b.addEventListener('click', () => { set(false); go(i); }));
   hold.addEventListener('click', () => { set(!playing); if (playing) go((n + 1) % buttons.length); });
-  set(playing); el.closest('main').style.cssText = buttons[0].dataset.tone;
+  set(playing);
   setInterval(() => { if (playing && toy.seen && !document.hidden && performance.now() - last > 5400) go((n + 1) % buttons.length); }, 200);
 }
 
