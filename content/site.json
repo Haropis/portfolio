@@ -5,7 +5,7 @@
   "email": "haropis.inc@gmail.com",
   "url": "https://thedesignguild.xyz",
   "description": "Haropis is a designer in Lagos, Nigeria, working across brands, packaging, social media, print, web and mobile interfaces, motion and photography.",
-  "showPlaceholders": true,
+  "showPlaceholders": false,
   "socials": [
     {
       "label": "Behance",
