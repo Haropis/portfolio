@@ -59,7 +59,7 @@ collections:
         display_fields: ['items.*.name']
         search_fields: ['items.*.name']
       - { name: year, label: Year, widget: string, required: false }
-      - { name: color, label: Page colour, widget: color, default: '#ffc800', required: false }
+      - { name: color, label: Colour behind the cover, widget: color, default: '#eee9e4', required: false, hint: Shows around images that don't fill the frame. The page itself takes the colour of the first discipline. }
       - name: cover
         label: Cover
         widget: object
@@ -74,7 +74,6 @@ collections:
               - { label: Tilted wall of square images, value: wall }
               - { label: Tilted wall of wide images, value: wall16 }
               - { label: Stack of banners, value: stack }
-              - { label: The Haropis mark, value: logo }
           - { name: images, label: Images, widget: image, multiple: true, required: false, hint: Walls look best with 4 to 9 images. }
           - { name: alt, label: Describe the cover, widget: string, required: false, hint: Read aloud to people who can't see it. }
       - { name: facts, label: Facts, widget: keyvalue, required: false, key_label: Label, value_label: Detail, hint: 'For example Client, Role, Scope, Tools.' }
@@ -181,23 +180,6 @@ collections:
             fields:
               - { name: title, label: Heading, widget: string }
               - { name: items, label: Points, label_singular: Point, widget: list, field: { name: item, label: Point, widget: string } }
-          - name: takeapart
-            label: Haropis mark, take it apart
-            summary: 'Mark: {{title}}'
-            fields:
-              - { name: title, label: Heading, widget: string }
-              - { name: body, label: Text, widget: text, required: false }
-          - name: colorways
-            label: Haropis mark, on colours
-            summary: 'Mark: {{title}}'
-            fields:
-              - { name: title, label: Heading, widget: string }
-          - name: poses
-            label: Haropis mark, as every discipline
-            summary: 'Mark: {{title}}'
-            fields:
-              - { name: title, label: Heading, widget: string }
-              - { name: body, label: Text, widget: text, required: false }
 
 singletons:
   - name: settings
@@ -206,6 +188,7 @@ singletons:
     file: content/settings.json
     fields:
       - { name: name, label: Name on the site, widget: string }
+      - { name: logo, label: Logo, widget: image, required: false, hint: 'Leave empty to use the current logo. To change it, upload a light version on a transparent background.' }
       - { name: fullName, label: Full name, widget: string, required: false }
       - { name: studio, label: Studio, widget: string, required: false }
       - { name: tagline, label: Words after your name in the browser tab, widget: string, required: false }
@@ -223,7 +206,7 @@ singletons:
         fields:
           - { name: label, label: Name, widget: string }
           - { name: url, label: Address, widget: string, type: url }
-      - { name: accent, label: Main colour, widget: color, hint: Pick a light or bright colour. The text on it is black. }
+      - { name: accent, label: Main colour, widget: color, hint: Used on the about and contact pages. Deep colours match the rest of the site. }
       - { name: url, label: Website address, widget: string, type: url }
       - { name: description, label: Description for search engines, widget: text, required: false }
       - { name: shareImage, label: Image shown when the site is shared, widget: image, required: false, hint: 1200 by 630 pixels works best. }
@@ -235,6 +218,7 @@ singletons:
       - { name: verb, label: Word after your name in the headline, widget: string, hint: 'For example "makes", as in Haropis makes brands.' }
       - { name: button, label: Headline button, widget: string }
       - { name: workHeading, label: Work heading, widget: string }
+      - { name: workText, label: Work page introduction, widget: string, required: false }
       - { name: servicesHeading, label: Disciplines heading, widget: string }
       - { name: introHeading, label: Introduction heading, widget: string }
       - { name: introText, label: Introduction, widget: text, hint: Leave an empty line between paragraphs. }
@@ -250,7 +234,6 @@ singletons:
       - { name: intro, label: Introduction, widget: text }
       - { name: portrait, label: Portrait, widget: image, required: false }
       - { name: portraitAlt, label: Describe the portrait, widget: string, required: false }
-      - { name: color, label: Page colour, widget: color }
       - { name: howHeading, label: How you work heading, widget: string }
       - { name: howText, label: How you work, widget: text }
       - { name: jobsHeading, label: Experience heading, widget: string }
@@ -293,14 +276,13 @@ singletons:
             label: Picture
             widget: select
             options:
-              - { label: Haropis mark, value: brand }
-              - { label: Bottle, value: packaging }
+              - { label: Business card, value: brand }
+              - { label: Bottle and carton, value: packaging }
               - { label: Post with a heart, value: social }
               - { label: Poster, value: print }
               - { label: Browser and phone, value: uiux }
-              - { label: Play button, value: motion }
-              - { label: Camera, value: photo }
+              - { label: Video player, value: motion }
           - { name: makes, label: Word in the home page headline, widget: string }
-          - { name: color, label: Colour, widget: color }
+          - { name: color, label: Colour, widget: color, hint: Deep colours match the rest of the site. }
           - { name: text, label: One-line description, widget: string }
           - { name: services, label: Services, label_singular: Service, widget: list, field: { name: service, label: Service, widget: string } }

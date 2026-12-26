@@ -3,89 +3,79 @@ import { poses, points } from './shapes.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* The toy: eight pieces on springs */
+/* The illustration. Each shape keeps its colour and flows to its next outline. */
 
-const rgb = h => { const n = parseInt(h.slice(1).length === 3 ? h.slice(1).replace(/./g, '$&$&') : h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
-const flat = q => [q.x, q.y, q.w, q.h, q.r, ...q.t, ...q.b, ...rgb(q.f)];
+const ease = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+const TIME = 1300, LAG = 45;
 
 function makeToy(svg) {
-  const els = $$('polygon', svg);
-  let name = svg.dataset.pose, to = poses[name].map(flat), raf = 0, seen = false, last = 0, mouse = null;
-  const at = to.map(a => [...a]), v = to.map(a => a.map(() => 0));
-  const draw = () => at.forEach((a, i) => {
-    els[i].setAttribute('points', points({ x: a[0], y: a[1], w: Math.max(0, a[2]), h: Math.max(0, a[3]), r: a[4], t: [Math.max(0, a[5]), Math.max(0, a[6])], b: [Math.max(0, a[7]), Math.max(0, a[8])] }));
-    els[i].setAttribute('fill', `rgb(${a.slice(9).map(c => Math.max(0, Math.min(255, Math.round(c)))).join()})`);
-  });
-  const step = now => {
-    const dt = Math.min(.032, (now - last) / 1000 || .016); last = now;
-    let busy = name === 'motion';
-    at.forEach((a, i) => {
-      const k = 130 - i * 7, c = 15 - i * .3;
-      a.forEach((val, j) => {
-        let goal = to[i][j];
-        if (j === 0 && name === 'motion' && i > 5) goal = 270 + Math.sin(now / 900) * 195;
-        if (j < 2 && mouse) { const dx = a[0] - mouse[0], dy = a[1] - mouse[1], d = Math.hypot(dx, dy) || 1; if (d < 150) goal += (j ? dy : dx) / d * (150 - d) * .5; }
-        const soft = j > 8 ? 1.6 : 1;
-        v[i][j] += ((goal - val) * k - v[i][j] * c * soft) * dt;
-        a[j] += v[i][j] * dt;
-        if (Math.abs(v[i][j]) > .4 || Math.abs(goal - a[j]) > .2) busy = true;
-      });
-    });
-    draw();
-    raf = seen && busy ? requestAnimationFrame(step) : 0;
-  };
-  const wake = () => { if (!raf && seen && !still.matches) { last = performance.now(); raf = requestAnimationFrame(step); } };
-  const local = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 540, (e.clientY - r.top) / r.height * 540]; };
-  svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse = local(e); wake(); } });
-  svg.addEventListener('pointerleave', () => { mouse = null; wake(); });
-  svg.addEventListener('pointerdown', e => {
-    const [x, y] = local(e);
-    at.forEach((a, i) => { const dx = a[0] - x, dy = a[1] - y, d = Math.hypot(dx, dy) || 1; v[i][0] += dx / d * 1500; v[i][1] += dy / d * 1500; v[i][4] += (i % 2 ? 1 : -1) * 900; });
-    wake();
-  });
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(svg);
+  const els = $$('polygon', svg), at = poses[svg.dataset.pose].map(q => q.map(p => [...p]));
+  let raf = 0, seen = false;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(svg);
   return {
     get seen() { return seen; },
-    pose(n) { name = n; to = poses[n].map(flat); if (still.matches) { to.forEach((t, i) => { at[i] = [...t]; v[i].fill(0); }); draw(); } else wake(); },
+    pose(name) {
+      const from = at.map(q => q.map(p => [...p])), to = poses[name], start = performance.now(), end = still.matches ? 0 : TIME;
+      cancelAnimationFrame(raf);
+      const step = now => {
+        let busy = false;
+        els.forEach((el, i) => {
+          const t = end ? Math.max(0, Math.min(1, (now - start - i * LAG) / (end - LAG * els.length))) : 1, k = ease(t);
+          if (t < 1) busy = true;
+          at[i].forEach((p, n) => { p[0] = from[i][n][0] + (to[i][n][0] - from[i][n][0]) * k; p[1] = from[i][n][1] + (to[i][n][1] - from[i][n][1]) * k; });
+          el.setAttribute('points', points(at[i]));
+        });
+        if (busy) raf = requestAnimationFrame(step);
+      };
+      step(start);
+    },
   };
 }
 
-for (const svg of $$('[data-toy]')) {
-  const toy = makeToy(svg);
-  if (svg.dataset.toy === 'hero') hero(toy, svg.closest('[data-hero]'));
+// Swap words where they stand: fade out, change, fade in.
+function swap(el, text) {
+  if (el.textContent === text && !el.fading) return;
+  el.fading?.cancel();
+  if (still.matches) { el.textContent = text; return; }
+  const out = el.fading = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-in', fill: 'forwards' });
+  out.onfinish = () => { el.textContent = text; out.cancel(); el.fading = null; el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' }); };
 }
 
-function hero(toy, el) {
-  const buttons = $$('[data-id]', el), hold = $('[data-hold]', el), page = el.parentElement;
-  let n = 0, playing = !still.matches;
-  const show = i => {
-    n = i; const b = buttons[i];
+const makeStage = (el, word) => {
+  const toy = makeToy($('[data-toy]', el)), page = el.closest('main'), buttons = $$('[data-id]', el);
+  return { toy, buttons, show(b) {
     buttons.forEach(o => o.setAttribute('aria-pressed', o === b));
-    $('[data-word]', el).textContent = b.dataset.makes; $('[data-line]', el).textContent = b.dataset.text;
-    page.style.setProperty('--now', b.dataset.color); toy.pose(b.dataset.pose);
-  };
-  const set = p => { playing = p; hold.setAttribute('aria-label', p ? 'Pause the animation' : 'Play the animation'); $('path', hold).setAttribute('d', p ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M6 4l14 8-14 8z'); };
-  buttons.forEach((b, i) => b.addEventListener('click', () => { set(false); show(i); }));
-  hold.addEventListener('click', () => { set(!playing); if (playing) show((n + 1) % buttons.length); });
-  set(playing);
-  setInterval(() => { if (playing && toy.seen && !document.hidden) show((n + 1) % buttons.length); }, 3000);
+    swap($('[data-word]', el), b.dataset[word]); swap($('[data-line]', el), b.dataset.text);
+    page.style.cssText = b.dataset.tone; toy.pose(b.dataset.pose);
+  } };
+};
+
+for (const el of $$('[data-hero]')) {
+  const { toy, buttons, show } = makeStage(el, 'makes'), hold = $('[data-hold]', el);
+  let n = 0, playing = !still.matches, last = performance.now();
+  const go = i => { n = i; last = performance.now(); show(buttons[i]); };
+  const set = p => { playing = p; hold.setAttribute('aria-label', p ? 'Pause the animation' : 'Play the animation'); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
+  buttons.forEach((b, i) => b.addEventListener('click', () => { set(false); go(i); }));
+  hold.addEventListener('click', () => { set(!playing); if (playing) go((n + 1) % buttons.length); });
+  set(playing); el.closest('main').style.cssText = buttons[0].dataset.tone;
+  setInterval(() => { if (playing && toy.seen && !document.hidden && performance.now() - last > 4200) go((n + 1) % buttons.length); }, 200);
 }
 
 /* Work filter */
 
-const workPage = $('.workpage');
+const workPage = $('.workpage'), workStage = workPage && makeStage($('[data-work]'), 'name');
 function filter(id) {
   if (!workPage) return;
-  const known = $$('[data-f]', workPage).some(b => b.dataset.f === id) ? id : '';
-  $$('[data-f]', workPage).forEach(b => b.setAttribute('aria-pressed', b.dataset.f === known));
+  const b = workStage.buttons.find(o => o.dataset.id === id) || workStage.buttons[0], known = b.dataset.id;
+  workStage.show(b);
   let count = 0;
   $$('[data-d]', workPage).forEach(a => { a.hidden = known && !a.dataset.d.split(' ').includes(known); if (!a.hidden) count++; });
   $('[data-count]', workPage).textContent = count === 1 ? '1 project' : `${count} projects`;
 }
 const single = !!$('[data-page]');
-$$('[data-f]').forEach(b => b.addEventListener('click', () => {
-  filter(b.dataset.f);
-  history.replaceState(null, '', single ? '#work' + (b.dataset.f && '-' + b.dataset.f) : b.dataset.f ? '#' + b.dataset.f : location.pathname);
+workStage?.buttons.forEach(b => b.addEventListener('click', () => {
+  const id = b.dataset.id; filter(id);
+  history.replaceState(null, '', single ? '#work' + (id && '-' + id) : id ? '#' + id : location.pathname);
 }));
 
 /* One-page preview: show the page named in the address */
@@ -99,13 +89,6 @@ function route() {
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
-
-/* Take the mark apart */
-
-for (const el of $$('[data-apart]')) {
-  const els = $$('g polygon', el), move = x => els.forEach((e, i) => { const q = poses.mark[i]; e.setAttribute('points', points({ ...q, x: q.x + (q.x - 270) * .22 * x, y: q.y + (q.y - 249) * .75 * x, r: q.r + (i % 2 ? 1 : -1) * 14 * x })); });
-  $('input', el).addEventListener('input', e => { move(e.target.value / 100); el.style.setProperty('--gap', e.target.value / 100); });
-}
 
 /* Brief builder */
 

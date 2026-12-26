@@ -1,11 +1,9 @@
 {
   "title": "Around Unilag",
-  "show": true,
-  "featured": true,
+  "show": false,
+  "featured": false,
   "summary": "Six photographs from the University of Lagos campus.",
-  "disciplines": [
-    "photo"
-  ],
+  "disciplines": [],
   "year": "",
   "color": "#f1efec",
   "cover": {
