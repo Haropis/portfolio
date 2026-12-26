@@ -1,0 +1,91 @@
+{
+  "slug": "deserialize",
+  "title": "Deserialize",
+  "summary": "Glowing green updates for a swap platform.",
+  "disciplines": [
+    "social",
+    "brand"
+  ],
+  "year": "2025",
+  "color": "#04160a",
+  "facts": {
+    "Client": "Deserialize",
+    "Scope": "Feature launches, community posts, leaderboards",
+    "Tools": "Figma, Photoshop, Illustrator"
+  },
+  "cover": {
+    "layout": "wall16",
+    "items": [
+      "deserialize/thumbs/08.webp",
+      "deserialize/thumbs/02.webp",
+      "deserialize/thumbs/13.webp",
+      "deserialize/thumbs/12.webp",
+      "deserialize/thumbs/03.webp",
+      "deserialize/thumbs/07.webp",
+      "deserialize/thumbs/15.webp",
+      "deserialize/thumbs/10.webp",
+      "deserialize/thumbs/05.webp"
+    ],
+    "alt": "A wall of Deserialize graphics in black and neon green"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Product news people want to share",
+      "body": "Feature launches, bug fixes and games nights all get the same treatment: neon green on black, with an octopus and its tentacles creeping into frame. Bug fixes come with a can of bug spray."
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "deserialize/02.webp",
+          "alt": "Green octopus in a hat standing in a glowing purple doorway",
+          "wide": true
+        },
+        {
+          "src": "deserialize/08.webp",
+          "alt": "We Have Killed All Bugs, with a can of bug spray"
+        },
+        {
+          "src": "deserialize/15.webp",
+          "alt": "We Have Been Cooking, with a steaming pot"
+        },
+        {
+          "src": "deserialize/12.webp",
+          "alt": "Introducing Incentive Hubs, with an open gift box"
+        },
+        {
+          "src": "deserialize/09.webp",
+          "alt": "Now Live, Deserialize Docs, on three devices"
+        },
+        {
+          "src": "deserialize/03.webp",
+          "alt": "Leaderboard podium with three avatars"
+        },
+        {
+          "src": "deserialize/04.webp",
+          "alt": "Climb up the Leaderboard"
+        },
+        {
+          "src": "deserialize/07.webp",
+          "alt": "Did You Know question card"
+        },
+        {
+          "src": "deserialize/13.webp",
+          "alt": "Thank you, 1,000 followers"
+        },
+        {
+          "src": "deserialize/05.webp",
+          "alt": "Points System Now Live",
+          "wide": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/237020607/Brand-Design-Deserialize"
+    }
+  ]
+}

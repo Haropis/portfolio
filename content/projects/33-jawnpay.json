@@ -1,0 +1,13 @@
+{
+  "slug": "jawnpay",
+  "title": "JawnPay",
+  "summary": "Real project, waiting for its images.",
+  "disciplines": ["uiux"],
+  "placeholder": true,
+  "color": "#bda8ff",
+  "art": "title",
+  "facts": { "Status": "Placeholder" },
+  "blocks": [
+    { "type": "text", "title": "Your project goes here", "body": "JawnPay was listed on the 2023 site with a stock photo. Add three to five key screens to finish this page." }
+  ]
+}

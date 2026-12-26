@@ -1,0 +1,76 @@
+{
+  "slug": "arch-africa",
+  "title": "Arch Africa",
+  "summary": "Social design for a Bitcoin community, in full orange.",
+  "disciplines": [
+    "social",
+    "brand"
+  ],
+  "year": "2025 to 2026",
+  "featured": true,
+  "color": "#ff6a00",
+  "facts": {
+    "Client": "Arch Africa",
+    "Scope": "Campaign series, seasonal posts, banner",
+    "Tools": "Figma, Photoshop"
+  },
+  "cover": {
+    "layout": "wall",
+    "items": [
+      "arch-africa/thumbs/02.webp",
+      "arch-africa/thumbs/06.webp",
+      "arch-africa/thumbs/04.webp",
+      "arch-africa/thumbs/07.webp",
+      "arch-africa/thumbs/03.webp",
+      "arch-africa/thumbs/08.webp"
+    ],
+    "alt": "A wall of Arch Africa social posts in orange and cream"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "title": "A hundred days of explaining Bitcoin",
+      "body": "Arch Africa needed a daily education series that stayed recognisable. The day tag, the logo and the campaign lockup hold their positions, so the headline and picture can change completely from post to post."
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "arch-africa/02.webp",
+          "alt": "100 Days Educational Content campaign poster"
+        },
+        {
+          "src": "arch-africa/06.webp",
+          "alt": "Day 1 post, Understanding Bitcoin Halving"
+        },
+        {
+          "src": "arch-africa/07.webp",
+          "alt": "Day 2 post, Arch Network explained in sentences"
+        },
+        {
+          "src": "arch-africa/08.webp",
+          "alt": "Day 3 post, Why bridges and wrapped BTC introduce risk"
+        },
+        {
+          "src": "arch-africa/05.webp",
+          "alt": "Banner reading Bringing Life into Bitcoin, introducing ArchVM",
+          "wide": true
+        },
+        {
+          "src": "arch-africa/03.webp",
+          "alt": "Happy New Year 2026 post"
+        },
+        {
+          "src": "arch-africa/04.webp",
+          "alt": "Merry Christmas post with a tree covered in Bitcoin ornaments"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/241813177/Brand-Design-Arch-Africa"
+    }
+  ]
+}

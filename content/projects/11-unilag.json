@@ -1,0 +1,56 @@
+{
+  "slug": "unilag",
+  "title": "Around Unilag",
+  "summary": "Six photographs from the University of Lagos campus.",
+  "disciplines": [
+    "photo"
+  ],
+  "color": "#f1efec",
+  "cover": {
+    "src": "photography/palms.webp",
+    "alt": "Palm trees and a signboard under a bright blue sky",
+    "fit": "cover"
+  },
+  "facts": {
+    "Role": "Photographer",
+    "Place": "University of Lagos"
+  },
+  "blocks": [
+    {
+      "type": "gallery",
+      "items": [
+        {
+          "src": "photography/palms.webp",
+          "alt": "Palm trees and a signboard under a bright blue sky",
+          "caption": "Nature trees"
+        },
+        {
+          "src": "photography/flamboyant.webp",
+          "alt": "Red blossom against green leaves",
+          "caption": "All in pink"
+        },
+        {
+          "src": "photography/mosque.webp",
+          "alt": "Unilag Mosque and its minaret beside a road",
+          "caption": "Unilag Mosque"
+        },
+        {
+          "src": "photography/senate.webp",
+          "alt": "The Senate Building behind two palm trees",
+          "caption": "Senate Building"
+        },
+        {
+          "src": "photography/chapel.webp",
+          "alt": "Unilag Chapel with tall palms under heavy cloud",
+          "caption": "Unilag Chapel"
+        },
+        {
+          "src": "photography/road.webp",
+          "alt": "A wide empty road under a dramatic sky, in sepia",
+          "caption": "Lonely road"
+        }
+      ]
+    }
+  ],
+  "featured": true
+}

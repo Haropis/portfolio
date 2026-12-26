@@ -1,0 +1,13 @@
+{
+  "slug": "royal-realty",
+  "title": "Royal Realty branding",
+  "summary": "Real project, waiting for its images.",
+  "disciplines": ["brand"],
+  "placeholder": true,
+  "color": "#ffc800",
+  "art": "title",
+  "facts": { "Status": "Placeholder" },
+  "blocks": [
+    { "type": "text", "title": "Your project goes here", "body": "Royal Realty was listed on the 2023 site with a stock photo. Add the logo, the colours and a few applications to finish this page." }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "globxlink",
+  "title": "Globxlink",
+  "summary": "A trade company’s identity, from one circular G to the whole style guide.",
+  "disciplines": [
+    "brand"
+  ],
+  "year": "2025",
+  "featured": true,
+  "color": "#201c52",
+  "facts": {
+    "Client": "Globxlink",
+    "Scope": "Logo, colour, type, mockups, style guide",
+    "Tools": "Figma"
+  },
+  "cover": {
+    "src": "globxlink/02.webp",
+    "alt": "Globxlink logo in white on navy, titled Brand Identity Guide",
+    "fit": "contain"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "title": "A G that keeps trade moving",
+      "body": "Globxlink connects markets across Turkey, Africa, Asia and the Middle East with import, export and logistics support.\n\nThe mark is a circular G. The turn of the letter stands for continuous trade, and the ring around it for community."
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "globxlink/20.webp",
+          "alt": "Globxlink identity on a T-shirt, phones, a watch, folders and stationery",
+          "wide": true
+        },
+        {
+          "src": "globxlink/07.webp",
+          "alt": "Logo concept, with notes on the circular G and the outline"
+        },
+        {
+          "src": "globxlink/09.webp",
+          "alt": "Logo safe zone diagram"
+        },
+        {
+          "src": "globxlink/12.webp",
+          "alt": "Four approved logo colour versions"
+        },
+        {
+          "src": "globxlink/13.webp",
+          "alt": "Logo mark on white, light blue and navy"
+        },
+        {
+          "src": "globxlink/11.webp",
+          "alt": "Colour palette of white, midnight indigo and Nordic blue"
+        },
+        {
+          "src": "globxlink/15.webp",
+          "alt": "Nunito type specimen"
+        },
+        {
+          "src": "globxlink/18.webp",
+          "alt": "Mockups on banners, phones and tape",
+          "wide": true
+        },
+        {
+          "src": "globxlink/19.webp",
+          "alt": "Mockups on phones, cards, a watch and signage"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/225548591/Brand-Style-Guide-Globxlink"
+    }
+  ]
+}

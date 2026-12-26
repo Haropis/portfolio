@@ -1,0 +1,57 @@
+{
+  "slug": "x-banners",
+  "title": "X banners",
+  "summary": "Profile headers with a personality for every owner.",
+  "disciplines": [
+    "social"
+  ],
+  "year": "2025",
+  "color": "#f3d774",
+  "facts": {
+    "Scope": "Personal profile banners for X (Twitter)",
+    "Tools": "Photoshop, Illustrator, Figma"
+  },
+  "cover": {
+    "layout": "stack",
+    "items": [
+      "banners/thumbs/05.webp",
+      "banners/thumbs/02.webp",
+      "banners/thumbs/03.webp",
+      "banners/thumbs/04.webp"
+    ],
+    "alt": "Four profile banners stacked: Genchi, Quadri, Seek to Know and Boi.base"
+  },
+  "blocks": [
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "banners/05.webp",
+          "alt": "Genchi banner with two badgers in striped jumpers",
+          "wide": true
+        },
+        {
+          "src": "banners/02.webp",
+          "alt": "He is Quadri banner with a hooded green character",
+          "wide": true
+        },
+        {
+          "src": "banners/03.webp",
+          "alt": "Seek to Know banner in green balloon lettering",
+          "wide": true
+        },
+        {
+          "src": "banners/04.webp",
+          "alt": "Boi.base banner with a figure seated in an armchair",
+          "wide": true
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/235348571/Brand-X-(Twitter)-Banner-Design"
+    }
+  ]
+}
