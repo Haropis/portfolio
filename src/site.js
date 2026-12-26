@@ -71,7 +71,7 @@ for (const el of $$('[data-hero]')) {
   const { toy, buttons, show } = makeStage(el, true), hold = $('[data-hold]', el);
   let n = 0, playing = !still.matches, last = performance.now();
   const go = i => { n = i; last = performance.now(); show(buttons[i]); };
-  const set = p => { playing = p; hold.setAttribute('aria-label', p ? 'Pause the animation' : 'Play the animation'); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
+  const set = p => { playing = p; el.classList.toggle('playing', p); hold.setAttribute('aria-label', p ? 'Pause the animation' : 'Play the animation'); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
   buttons.forEach((b, i) => b.addEventListener('click', () => { set(false); go(i); }));
   hold.addEventListener('click', () => { set(!playing); if (playing) go((n + 1) % buttons.length); });
   set(playing); el.closest('main').style.cssText = buttons[0].dataset.tone;
@@ -103,19 +103,26 @@ function route() {
   const m = mains.find(x => x.dataset.page === h) || (h.startsWith('work-') ? mains.find(x => x.dataset.page === 'work') : mains[0]);
   mains.forEach(x => { x.hidden = x !== m; });
   filter(h.startsWith('work-') ? h.slice(5) : '');
+  $$('.menu').forEach(d => { d.open = false; });
   scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
 
-/* Brief builder */
+/* Brief builder. A "Start a project" button on a service page ticks that service. */
+
+let need = () => {};
+const store = { get: () => { try { return sessionStorage.getItem('need'); } catch { return ''; } }, set: v => { try { sessionStorage.setItem('need', v); } catch { /* not allowed here */ } } };
+for (const a of $$('[data-start]')) a.addEventListener('click', () => { store.set(a.dataset.start); need(a.dataset.start); });
 
 for (const f of $$('[data-brief]')) {
   const said = $('[data-said]', f);
+  need = id => { const box = id && $('#need-' + id, f); if (box) { box.checked = true; sync(); } };
   const brief = () => { const d = new FormData(f), need = d.getAll('need');
-    return { subject: need.length ? `Project: ${need.join(', ')}` : 'New project', body: [`Hi Haropis,`, d.get('about') || 'I have a project to talk about.', need.length && `What I need: ${need.join(', ')}`, `Timing: ${d.get('when')}`, d.get('who')].filter(Boolean).join('\n\n') }; };
+    return { subject: need.length ? `Project: ${need.join(', ')}` : 'New project', body: ['Hello,', d.get('about') || 'I have a project to talk about.', need.length && `What I need: ${need.join(', ')}`, `Timing: ${d.get('when')}`, d.get('who')].filter(Boolean).join('\n\n') }; };
   const sync = () => { const b = brief(); $('[data-send]', f).href = `mailto:${f.dataset.to}?subject=${encodeURIComponent(b.subject)}&body=${encodeURIComponent(b.body)}`; };
   f.addEventListener('input', sync); f.addEventListener('submit', e => e.preventDefault()); sync();
   $('[data-copy]', f).addEventListener('click', async () => { const b = brief();
     try { await navigator.clipboard.writeText(`${b.subject}\n\n${b.body}`); said.textContent = `Copied. Paste it into a message to ${f.dataset.to}.`; }
     catch { said.textContent = "Couldn't copy. Use Open in email instead."; } });
 }
+need(store.get()); store.set('');

@@ -1,0 +1,26 @@
+{
+  "heading": "Services",
+  "intro": "Six disciplines under one roof. Take one on its own, or let us carry the whole thing.",
+  "stepsHeading": "How a project runs",
+  "steps": [
+    {
+      "title": "Brief",
+      "body": "You tell us what you need, who it's for and when. We ask questions until it's clear."
+    },
+    {
+      "title": "Direction",
+      "body": "You see early sketches and choose the way forward while changes are still easy."
+    },
+    {
+      "title": "Design",
+      "body": "We build the chosen direction and refine it with you in rounds."
+    },
+    {
+      "title": "Handover",
+      "body": "You get finished files, ready to print, post or build."
+    }
+  ],
+  "getHeading": "What you get",
+  "fitHeading": "A good fit for",
+  "workHeading": "Seen in"
+}

@@ -1,4 +1,4 @@
-# Haropis portfolio
+# The Design Guild
 
 A static site with no packages to install. Words and project details live in `content/`, images in `public/images/`, and `node build.mjs` turns them into the pages in `dist/`.
 
@@ -12,8 +12,8 @@ What you can change:
 
 - **Projects**: add, edit, reorder, hide or delete them. A project appears on the site once **Show on the site** is on. **Feature on the home page** puts it on the front.
 - **Contact and site details**: email, phone, WhatsApp, resume link, social links, main colour, web address and share image.
-- **Home page, About page, Contact page**: the words, the portrait, your experience and your tools.
-- **Disciplines**: names, colours, pictures, descriptions and services.
+- **Home page, Services page, Studio page, Contact page**: the words, the portrait, your experience and your tools.
+- **Disciplines**: names, colours, pictures and everything on each service's own page.
 
 Every save is a commit to `main`, and the site updates a minute or two later. Progress is in the Actions tab. To undo a save, revert its commit on GitHub.
 
