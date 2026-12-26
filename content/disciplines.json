@@ -5,12 +5,18 @@
       "id": "brand",
       "picture": "brand",
       "makes": "brands",
-      "color": "#ffc800",
       "text": "A name people recognise before they read it.",
+      "heading": "Identities that hold together everywhere.",
+      "about": "A logo is where it starts. You also need the colours, the type and the rules that keep every later piece looking like yours.",
       "services": [
         "Logos and marks",
         "Colour and type systems",
         "Style guides"
+      ],
+      "fit": [
+        "A new business that needs a name people can recognise",
+        "A brand that has outgrown its first logo",
+        "A team whose posts, packs and pages don't match yet"
       ]
     },
     {
@@ -18,38 +24,56 @@
       "id": "packaging",
       "picture": "packaging",
       "makes": "packaging",
-      "color": "#ff6a48",
       "text": "Shelf presence, and all the small print in the right place.",
+      "heading": "Packs that earn their place on the shelf.",
+      "about": "A pack has a second or two to be noticed, and then it has to answer questions. I design for both, and hand over files a printer can use.",
       "services": [
         "Labels",
         "Boxes and cartons",
         "Print-ready files"
+      ],
+      "fit": [
+        "A product going on sale for the first time",
+        "A range that needs to look like one family",
+        "A good product in a pack that undersells it"
       ]
     },
     {
       "name": "Social media",
       "id": "social",
       "picture": "social",
-      "makes": "posts",
-      "color": "#ff9ccf",
+      "makes": "campaigns",
       "text": "Posts that hold together as a feed, not only one at a time.",
+      "heading": "Campaigns people can spot mid-scroll.",
+      "about": "I design the set before the single post, so your feed looks like you whichever one someone sees first.",
       "services": [
         "Post templates",
         "Campaign sets",
         "Covers and stories"
+      ],
+      "fit": [
+        "A launch, event or programme that needs a full set of posts",
+        "A page whose posts all look like different brands",
+        "A team that needs templates it can fill in by itself"
       ]
     },
     {
       "name": "Print",
       "id": "print",
       "picture": "print",
-      "makes": "print",
-      "color": "#7fc0ff",
+      "makes": "flyers & posters",
       "text": "Paper you want to keep.",
+      "heading": "Print worth picking up.",
+      "about": "Posters, flyers, certificates and brochures, designed for the distance they'll be read from and the paper they'll sit on.",
       "services": [
         "Posters and flyers",
         "Certificates",
         "Brochures"
+      ],
+      "fit": [
+        "An event that needs posters, flyers and programmes",
+        "A school or organisation that gives out certificates",
+        "A company that still wins work with something in the hand"
       ]
     },
     {
@@ -57,13 +81,19 @@
       "id": "uiux",
       "picture": "uiux",
       "makes": "interfaces",
-      "color": "#bda8ff",
       "text": "Web and mobile, from the first interview to the tested prototype.",
+      "heading": "Interfaces that explain themselves.",
+      "about": "I start with the people who'll use it, map what they're trying to do, then design and test screens until the way through is obvious.",
       "services": [
         "User research",
         "Wireframes and prototypes",
         "Web and mobile interfaces",
         "Usability testing"
+      ],
+      "fit": [
+        "A new app or website that starts from an idea",
+        "A product people sign up for and then leave",
+        "A team that needs a tested prototype before it builds"
       ]
     },
     {
@@ -71,25 +101,18 @@
       "id": "motion",
       "picture": "motion",
       "makes": "motion",
-      "color": "#5fdcd0",
       "text": "Still designs, given timing.",
+      "heading": "Movement with a reason.",
+      "about": "Animation should show how something works or make it easier to remember. I time every move to do one of the two.",
       "services": [
         "Logo animation",
         "Social video",
         "Interface motion"
-      ]
-    },
-    {
-      "name": "Photography",
-      "id": "photo",
-      "picture": "photo",
-      "makes": "photos",
-      "color": "#f1efec",
-      "text": "Places and colour, mostly around Lagos.",
-      "services": [
-        "Architecture",
-        "Nature",
-        "Street"
+      ],
+      "fit": [
+        "A logo that needs to open a video or an app",
+        "A campaign that needs moving versions of its posts",
+        "An interface whose changes feel sudden"
       ]
     }
   ]
