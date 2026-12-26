@@ -2,28 +2,26 @@
 
 A static site with no packages to install. Words and project details live in `content/`, images in `public/images/`, and `node build.mjs` turns them into the pages in `dist/`.
 
-## Add a project
+## Edit the site
 
-1. Put the images in `public/images/<project>/`. WebP or JPG, about 1600px wide, works well.
-2. Copy a file in `content/projects/`, rename it, and change the words. The number at the start sets the order.
-3. Push to `main`. GitHub rebuilds and publishes the site.
+Open `/admin/` on the live site, for example `https://thedesignguild.xyz/admin/`.
 
-Main fields:
+The first time, choose **Sign In with Token**. The link in that window opens GitHub with the right permissions already chosen. Limit the token to this repository, give it an expiry date, and paste it back into the window. It stays in that browser, so use your own computer and treat it like a password. When it expires, make another one.
 
-- `slug`: the web address, so `my-project` becomes `/work/my-project/`
-- `disciplines`: any of `brand`, `packaging`, `social`, `print`, `uiux`, `motion`, `photo`
-- `color`: the background colour of the project page
-- `featured`: `true` shows it on the home page
-- `cover`: `{ "src", "alt", "fit": "cover" or "contain" }`, or a wall of images with `{ "layout": "wall" (squares), "wall16" (16:9) or "stack" (banners), "items": [...], "alt" }`
-- `blocks`: the page itself, from top to bottom
+What you can change:
 
-Block types: `text`, `image`, `grid`, `gallery`, `video`, `split`, `steps`, `list`. The ECMPCS file uses most of them. A video block looks like this, and `src` can also be a YouTube or Vimeo link:
+- **Projects**: add, edit, reorder, hide or delete them. A project appears on the site once **Show on the site** is on. **Feature on the home page** puts it on the front.
+- **Contact and site details**: email, phone, WhatsApp, resume link, social links, main colour, web address and share image.
+- **Home page, About page, Contact page**: the words, the portrait, your experience and your tools.
+- **Disciplines**: names, colours, pictures, descriptions and services.
 
-    { "type": "video", "src": "my-project/reel.mp4", "poster": "my-project/reel.webp" }
+Every save is a commit to `main`, and the site updates a minute or two later. Progress is in the Actions tab. To undo a save, revert its commit on GitHub.
 
-## Hide the placeholders
+Images are converted to WebP and shrunk to 1600px wide when you upload them. Put long videos on YouTube or Vimeo and paste the address.
 
-In `content/site.json`, set `"showPlaceholders": false`. Every project marked `"placeholder": true` disappears from the site.
+The repository is public, so hidden projects are off the site but their files can still be read on GitHub. Don't upload work that is under an NDA.
+
+The editor is [Sveltia CMS](https://sveltiacms.app) 5.7.5, stored in `public/admin/`, and its fields are set in `public/admin/config.yml`.
 
 ## See it on your computer
 

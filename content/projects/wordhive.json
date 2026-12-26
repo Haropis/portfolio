@@ -1,0 +1,37 @@
+{
+  "title": "Wordhive",
+  "show": true,
+  "featured": false,
+  "summary": "A website for reading, commenting on and ordering written work.",
+  "disciplines": [
+    "uiux"
+  ],
+  "year": "",
+  "color": "#e9edfb",
+  "cover": {
+    "layout": "fill",
+    "images": [
+      "/images/wordhive/cover.webp"
+    ],
+    "alt": "Wordhive website screens set at an angle, with the headline Your Bridge To Perfect Expression"
+  },
+  "facts": {
+    "Role": "UX/UI designer",
+    "Scope": "Full website interface",
+    "Work": "Research, wireframes, prototype, usability testing"
+  },
+  "links": [
+    {
+      "label": "Open the design file",
+      "url": "https://bit.ly/wordhive"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Read, comment, order, track",
+      "body": "Wordhive gives its users books, research papers and other resources. I designed the full website, so that people can read and comment on blog posts, order services and follow each order to delivery."
+    }
+  ],
+  "order": 9
+}

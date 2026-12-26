@@ -1,0 +1,96 @@
+{
+  "items": [
+    {
+      "name": "Brand",
+      "id": "brand",
+      "picture": "brand",
+      "makes": "brands",
+      "color": "#ffc800",
+      "text": "A name people recognise before they read it.",
+      "services": [
+        "Logos and marks",
+        "Colour and type systems",
+        "Style guides"
+      ]
+    },
+    {
+      "name": "Packaging",
+      "id": "packaging",
+      "picture": "packaging",
+      "makes": "packaging",
+      "color": "#ff6a48",
+      "text": "Shelf presence, and all the small print in the right place.",
+      "services": [
+        "Labels",
+        "Boxes and cartons",
+        "Print-ready files"
+      ]
+    },
+    {
+      "name": "Social media",
+      "id": "social",
+      "picture": "social",
+      "makes": "posts",
+      "color": "#ff9ccf",
+      "text": "Posts that hold together as a feed, not only one at a time.",
+      "services": [
+        "Post templates",
+        "Campaign sets",
+        "Covers and stories"
+      ]
+    },
+    {
+      "name": "Print",
+      "id": "print",
+      "picture": "print",
+      "makes": "print",
+      "color": "#7fc0ff",
+      "text": "Paper you want to keep.",
+      "services": [
+        "Posters and flyers",
+        "Certificates",
+        "Brochures"
+      ]
+    },
+    {
+      "name": "UI/UX",
+      "id": "uiux",
+      "picture": "uiux",
+      "makes": "interfaces",
+      "color": "#bda8ff",
+      "text": "Web and mobile, from the first interview to the tested prototype.",
+      "services": [
+        "User research",
+        "Wireframes and prototypes",
+        "Web and mobile interfaces",
+        "Usability testing"
+      ]
+    },
+    {
+      "name": "Motion",
+      "id": "motion",
+      "picture": "motion",
+      "makes": "motion",
+      "color": "#5fdcd0",
+      "text": "Still designs, given timing.",
+      "services": [
+        "Logo animation",
+        "Social video",
+        "Interface motion"
+      ]
+    },
+    {
+      "name": "Photography",
+      "id": "photo",
+      "picture": "photo",
+      "makes": "photos",
+      "color": "#f1efec",
+      "text": "Places and colour, mostly around Lagos.",
+      "services": [
+        "Architecture",
+        "Nature",
+        "Street"
+      ]
+    }
+  ]
+}

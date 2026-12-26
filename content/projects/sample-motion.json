@@ -1,0 +1,20 @@
+{
+  "title": "Motion reel",
+  "show": false,
+  "featured": false,
+  "summary": "",
+  "disciplines": [
+    "motion"
+  ],
+  "year": "",
+  "color": "#5fdcd0",
+  "cover": {
+    "layout": "fill",
+    "images": [],
+    "alt": ""
+  },
+  "facts": {},
+  "links": [],
+  "blocks": [],
+  "order": 19
+}

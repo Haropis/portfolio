@@ -1,0 +1,72 @@
+{
+  "title": "Flames",
+  "show": true,
+  "featured": true,
+  "summary": "A creator’s personal brand, one milestone post at a time.",
+  "disciplines": [
+    "social",
+    "brand"
+  ],
+  "year": "2025 to 2026",
+  "color": "#7a1140",
+  "cover": {
+    "layout": "wall",
+    "images": [
+      "/images/flames/thumbs/03.webp",
+      "/images/flames/thumbs/05.webp",
+      "/images/flames/thumbs/06.webp",
+      "/images/flames/thumbs/02.webp",
+      "/images/flames/thumbs/07.webp",
+      "/images/flames/thumbs/04.webp"
+    ],
+    "alt": "A wall of Flames social posts in pink, magenta and purple"
+  },
+  "facts": {
+    "Client": "Flames",
+    "Scope": "Milestone, seasonal and explainer posts",
+    "Tools": "Figma, Photoshop"
+  },
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/236197273/Personal-Brand-Design-Flames"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "title": "A character people follow",
+      "body": "Flames shows up in the posts as an illustrated character. She sits on the follower counter, carries the new year in and hides behind the advent door. The pinks and magentas shift from post to post, and the character ties them together."
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "/images/flames/03.webp",
+          "alt": "5K followers thank you post with a dial of milestones"
+        },
+        {
+          "src": "/images/flames/06.webp",
+          "alt": "3K followers post with the character in an armchair"
+        },
+        {
+          "src": "/images/flames/04.webp",
+          "alt": "Christmas post with an advent calendar door"
+        },
+        {
+          "src": "/images/flames/05.webp",
+          "alt": "Welcome to December post with a lit pavilion"
+        },
+        {
+          "src": "/images/flames/02.webp",
+          "alt": "Happy New Year 2026 post"
+        },
+        {
+          "src": "/images/flames/07.webp",
+          "alt": "The Infra Primitives explainer post with six project logos"
+        }
+      ]
+    }
+  ],
+  "order": 5
+}

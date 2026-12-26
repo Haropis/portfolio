@@ -1,0 +1,93 @@
+{
+  "title": "Dextopus Bridge",
+  "show": true,
+  "featured": true,
+  "summary": "Launch and community graphics for a crypto bridge, in black and gold.",
+  "disciplines": [
+    "social",
+    "brand"
+  ],
+  "year": "2025 to 2026",
+  "color": "#1c1700",
+  "cover": {
+    "layout": "wall16",
+    "images": [
+      "/images/dextopus/thumbs/16.webp",
+      "/images/dextopus/thumbs/02.webp",
+      "/images/dextopus/thumbs/13.webp",
+      "/images/dextopus/thumbs/12.webp",
+      "/images/dextopus/thumbs/08.webp",
+      "/images/dextopus/thumbs/10.webp",
+      "/images/dextopus/thumbs/20.webp",
+      "/images/dextopus/thumbs/06.webp",
+      "/images/dextopus/thumbs/03.webp"
+    ],
+    "alt": "A wall of Dextopus Bridge graphics in black and gold"
+  },
+  "facts": {
+    "Client": "Dextopus Bridge",
+    "Scope": "Launch graphics, explainers, banner",
+    "Tools": "Figma"
+  },
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/236198229/Brand-Design-Dextopus-Bridge"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Explaining bridges with an octopus",
+      "body": "Dextopus Bridge moves tokens between blockchains. The graphics had to launch it, teach what a bridge does and keep the community warm between updates. Gold on black and one octopus carry all three."
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "/images/dextopus/16.webp",
+          "alt": "Introducing Dextopus Bridge launch graphic",
+          "wide": true
+        },
+        {
+          "src": "/images/dextopus/08.webp",
+          "alt": "Diagram, Powering the Future of Multichain Connectivity"
+        },
+        {
+          "src": "/images/dextopus/06.webp",
+          "alt": "Diagram, The Concept of Interoperability"
+        },
+        {
+          "src": "/images/dextopus/11.webp",
+          "alt": "Easy chain to chain flow, showing the app"
+        },
+        {
+          "src": "/images/dextopus/13.webp",
+          "alt": "OG just walked into Dextopus, with a purple bear at a doorway"
+        },
+        {
+          "src": "/images/dextopus/10.webp",
+          "alt": "One Bridge, Endless Possibilities, with an arc of gold coins"
+        },
+        {
+          "src": "/images/dextopus/19.webp",
+          "alt": "Smart Bridges, Zero Friction, Life is Easy, with a panda and an octopus"
+        },
+        {
+          "src": "/images/dextopus/02.webp",
+          "alt": "Happy New Year 2026 graphic"
+        },
+        {
+          "src": "/images/dextopus/03.webp",
+          "alt": "Merry Christmas graphic"
+        },
+        {
+          "src": "/images/dextopus/21.webp",
+          "alt": "Never Be Limited Again banner",
+          "wide": true
+        }
+      ]
+    }
+  ],
+  "order": 6
+}

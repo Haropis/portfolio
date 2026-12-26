@@ -52,10 +52,6 @@ function makeToy(svg) {
 
 for (const svg of $$('[data-toy]')) {
   const toy = makeToy(svg);
-  if (svg.dataset.toy === 'cycle') {
-    const order = ['mark', 'motion', 'photo', 'packaging', 'uiux', 'social', 'print']; let n = 0;
-    setInterval(() => { if (toy.seen && !still.matches && !document.hidden) toy.pose(order[n = (n + 1) % order.length]); }, 2200);
-  }
   if (svg.dataset.toy === 'hero') hero(toy, svg.closest('[data-hero]'));
 }
 
@@ -66,7 +62,7 @@ function hero(toy, el) {
     n = i; const b = buttons[i];
     buttons.forEach(o => o.setAttribute('aria-pressed', o === b));
     $('[data-word]', el).textContent = b.dataset.makes; $('[data-line]', el).textContent = b.dataset.text;
-    page.style.setProperty('--now', b.dataset.color); toy.pose(b.dataset.id);
+    page.style.setProperty('--now', b.dataset.color); toy.pose(b.dataset.pose);
   };
   const set = p => { playing = p; hold.setAttribute('aria-label', p ? 'Pause the animation' : 'Play the animation'); $('path', hold).setAttribute('d', p ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M6 4l14 8-14 8z'); };
   buttons.forEach((b, i) => b.addEventListener('click', () => { set(false); show(i); }));

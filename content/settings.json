@@ -1,0 +1,33 @@
+{
+  "name": "Haropis",
+  "fullName": "Oluwapelumi (Haropis) Adegboyega",
+  "studio": "The Design Guild",
+  "tagline": "designer in Lagos",
+  "location": "Lagos, Nigeria",
+  "email": "haropis.inc@gmail.com",
+  "phone": "",
+  "whatsapp": "",
+  "resume": "",
+  "socials": [
+    {
+      "label": "Behance",
+      "url": "https://www.behance.net/haropis_ux3"
+    },
+    {
+      "label": "Dribbble",
+      "url": "https://www.dribbble.com/haropis_inc"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/haropis_inc"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/haropisayo"
+    }
+  ],
+  "accent": "#ffc800",
+  "url": "https://thedesignguild.xyz",
+  "description": "Haropis is a designer in Lagos, Nigeria, working across brands, packaging, social media, print, web and mobile interfaces, motion and photography.",
+  "shareImage": "/images/share.png"
+}

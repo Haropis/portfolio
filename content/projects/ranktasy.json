@@ -1,0 +1,85 @@
+{
+  "title": "Omegaball Nigeria",
+  "show": true,
+  "featured": true,
+  "summary": "A design system for football with three teams and a round pitch.",
+  "disciplines": [
+    "brand",
+    "uiux"
+  ],
+  "year": "2025",
+  "color": "#111111",
+  "cover": {
+    "layout": "fill",
+    "images": [
+      "/images/ranktasy/02.webp"
+    ],
+    "alt": "Omegaball Nigeria design system cover with players and neon light trails"
+  },
+  "facts": {
+    "Client": "Ranktasy Sports",
+    "Scope": "Logo redesign, type, colour, UI components",
+    "Tools": "Figma"
+  },
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/210131101/Brand-Design-System-Ranktasy-Omegaball-NG"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Designed for rivalry, built for motion",
+      "body": "Omegaball reinvents football with three teams on a circular pitch. The logo is a circle with three triangular sections, one for each team.\n\nThe system goes past the logo into the product: scoreboards, player ratings, goal replays and achievement badges all follow the same rules."
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "/images/ranktasy/06.webp",
+          "alt": "Redesigned Ranktasy Omegaball Nigeria logo",
+          "wide": true
+        },
+        {
+          "src": "/images/ranktasy/04.webp",
+          "alt": "Brand personality: bold, competitive, energetic, urban, experimental"
+        },
+        {
+          "src": "/images/ranktasy/08.webp",
+          "alt": "Brand colours"
+        },
+        {
+          "src": "/images/ranktasy/09.webp",
+          "alt": "Typography system"
+        },
+        {
+          "src": "/images/ranktasy/13.webp",
+          "alt": "Visual elements: curves, lines and patterns"
+        },
+        {
+          "src": "/images/ranktasy/14.webp",
+          "alt": "Three-way scoreboard with live stats",
+          "wide": true
+        },
+        {
+          "src": "/images/ranktasy/15.webp",
+          "alt": "Player rating cards"
+        },
+        {
+          "src": "/images/ranktasy/16.webp",
+          "alt": "Goal replay cards"
+        },
+        {
+          "src": "/images/ranktasy/17.webp",
+          "alt": "Sports reel cards"
+        },
+        {
+          "src": "/images/ranktasy/18.webp",
+          "alt": "Achievement badges"
+        }
+      ]
+    }
+  ],
+  "order": 7
+}
