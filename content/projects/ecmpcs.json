@@ -1,0 +1,104 @@
+{
+  "title": "ECMPCS",
+  "show": true,
+  "featured": true,
+  "summary": "A web and mobile platform to get more Nigerians using the e-Naira.",
+  "disciplines": [
+    "uiux",
+    "brand"
+  ],
+  "year": "2023",
+  "color": "#f0feef",
+  "cover": {
+    "layout": "fit",
+    "images": [
+      "/images/ecmpcs/cover.webp"
+    ],
+    "alt": "ECMPCS website, member dashboard and two mobile app screens"
+  },
+  "facts": {
+    "Client": "e-Naira Community Multipurpose Cooperative Society",
+    "Role": "UX designer, graphic designer",
+    "Length": "14 weeks",
+    "Tools": "Figma, Photoshop, Illustrator"
+  },
+  "links": [],
+  "blocks": [
+    {
+      "type": "text",
+      "title": "The cooperative, moved online",
+      "body": "ECMPCS brings e-Naira users together under one cooperative society. I designed the community app from end to end across web and mobile, reworked the website, redesigned the logo and wrote the brand style guide.\n\nThrift and cooperative groups can go digital on it. Members get business loans, insurance, bill payments and rewards for referring others."
+    },
+    {
+      "type": "image",
+      "src": "/images/ecmpcs/features.webp",
+      "alt": "Three feature pages: group contribution and loans, insurance, and refer and earn",
+      "caption": "Feature pages for contributions, loans, insurance, bills and referrals.",
+      "color": "#ffffff"
+    },
+    {
+      "type": "split",
+      "items": [
+        {
+          "title": "The problem",
+          "body": "The e-Naira had launched, but few people used it day to day. They hadn't heard enough about it, didn't trust it, or saw no reason to switch."
+        },
+        {
+          "title": "The aim",
+          "body": "Get more people and businesses paying with the e-Naira daily, then give them benefits that make staying worthwhile."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How the work ran",
+      "items": [
+        {
+          "title": "Define",
+          "body": "Problem and product definition"
+        },
+        {
+          "title": "Research",
+          "body": "Personas, behaviour, journey maps, competitors"
+        },
+        {
+          "title": "Ideate",
+          "body": "Data analysis, feature list, information architecture"
+        },
+        {
+          "title": "Design",
+          "body": "User flows, wireframes, prototype"
+        },
+        {
+          "title": "Test",
+          "body": "User testing, feedback, another round"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "title": "What the research turned up",
+      "items": [
+        "People didn't know enough about what the e-Naira was for.",
+        "They worried about the safety of transactions and whether to trust digital platforms.",
+        "Business owners struggled to find reliable partners and suppliers.",
+        "Students and small businesses had limited access to traditional banking.",
+        "Adding digital payments to a business looked complex and costly."
+      ]
+    },
+    {
+      "type": "image",
+      "src": "/images/ecmpcs/architecture.webp",
+      "alt": "Information architecture diagram covering home, onboarding, dashboard, transactions, agency banking, membership, ID cards, agro-financing, referrals, contributions, settings and support",
+      "caption": "Information architecture for the whole platform.",
+      "color": "#ffffff",
+      "zoom": true
+    },
+    {
+      "type": "text",
+      "title": "Where it landed",
+      "body": "One platform holds payments, community tools and business services, with separate paths for members, agents and aggregators. Security and clear language came first, because trust was the thing standing in the way."
+    }
+  ],
+  "order": 1
+}

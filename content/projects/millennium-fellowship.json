@@ -1,0 +1,62 @@
+{
+  "title": "Millennium Fellowship UNILAG",
+  "show": true,
+  "featured": false,
+  "summary": "Campaign design for the fellowship’s class of 2025.",
+  "disciplines": [
+    "social",
+    "brand"
+  ],
+  "year": "2025",
+  "color": "#d5f4f8",
+  "cover": {
+    "layout": "wall",
+    "images": [
+      "/images/mcn/thumbs/07.webp",
+      "/images/mcn/thumbs/06.webp",
+      "/images/mcn/thumbs/03.webp",
+      "/images/mcn/thumbs/05.webp"
+    ],
+    "alt": "A wall of Millennium Fellowship posts and newspaper pages"
+  },
+  "facts": {
+    "Client": "Millennium Fellowship, UNILAG chapter",
+    "Role": "Member, brand and communications team",
+    "Scope": "Fellow introductions, event posts, newsletter"
+  },
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/210130991/Brand-Design-MCN-UNILAG-25-SET"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "title": "From introductions to a cleanup",
+      "body": "I designed for the fellowship as a member of its brand and communications team. One set covers fellow introductions, event posters, awareness days and a newspaper-style tips series."
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "/images/mcn/05.webp",
+          "alt": "Introducing the Fellows card for Oluwapelumi Adegboyega"
+        },
+        {
+          "src": "/images/mcn/03.webp",
+          "alt": "International Men’s Day post with an illustrated shirt and striped tie"
+        },
+        {
+          "src": "/images/mcn/07.webp",
+          "alt": "Cleanup Exercise event poster"
+        },
+        {
+          "src": "/images/mcn/06.webp",
+          "alt": "Newspaper-style post, Things to Know, with application tips"
+        }
+      ]
+    }
+  ],
+  "order": 14
+}

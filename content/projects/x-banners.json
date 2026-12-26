@@ -1,0 +1,59 @@
+{
+  "title": "X banners",
+  "show": true,
+  "featured": false,
+  "summary": "Profile headers with a personality for every owner.",
+  "disciplines": [
+    "social"
+  ],
+  "year": "2025",
+  "color": "#f3d774",
+  "cover": {
+    "layout": "stack",
+    "images": [
+      "/images/banners/thumbs/05.webp",
+      "/images/banners/thumbs/02.webp",
+      "/images/banners/thumbs/03.webp",
+      "/images/banners/thumbs/04.webp"
+    ],
+    "alt": "Four profile banners stacked: Genchi, Quadri, Seek to Know and Boi.base"
+  },
+  "facts": {
+    "Scope": "Personal profile banners for X (Twitter)",
+    "Tools": "Photoshop, Illustrator, Figma"
+  },
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/235348571/Brand-X-(Twitter)-Banner-Design"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "/images/banners/05.webp",
+          "alt": "Genchi banner with two badgers in striped jumpers",
+          "wide": true
+        },
+        {
+          "src": "/images/banners/02.webp",
+          "alt": "He is Quadri banner with a hooded green character",
+          "wide": true
+        },
+        {
+          "src": "/images/banners/03.webp",
+          "alt": "Seek to Know banner in green balloon lettering",
+          "wide": true
+        },
+        {
+          "src": "/images/banners/04.webp",
+          "alt": "Boi.base banner with a figure seated in an armchair",
+          "wide": true
+        }
+      ]
+    }
+  ],
+  "order": 16
+}

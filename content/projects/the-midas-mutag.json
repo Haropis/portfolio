@@ -1,0 +1,86 @@
+{
+  "title": "The Midas Mutág",
+  "show": true,
+  "featured": true,
+  "summary": "A gold monogram and brand book for a marketing agency.",
+  "disciplines": [
+    "brand"
+  ],
+  "year": "2026",
+  "color": "#4a241c",
+  "cover": {
+    "layout": "wall16",
+    "images": [
+      "/images/midas/thumbs/11.webp",
+      "/images/midas/thumbs/06.webp",
+      "/images/midas/thumbs/15.webp",
+      "/images/midas/thumbs/17.webp",
+      "/images/midas/thumbs/14.webp",
+      "/images/midas/thumbs/05.webp"
+    ],
+    "alt": "A wall of The Midas Mutág brand book pages in gold, ivory and burgundy"
+  },
+  "facts": {
+    "Client": "The Midas Mutág",
+    "Scope": "Logo, brand book, stationery",
+    "Tools": "Illustrator, Figma"
+  },
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/259989999/Brand-Identity-Kit-The-Midas-Mutag"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "title": "Three letters, one steering wheel",
+      "body": "The Midas Mutág is a digital marketing agency that teaches businesses to run and scale, and helps run their campaigns day to day.\n\nThe mark joins the initials T, M and M into a steering wheel. The T stands as the pillar in the middle."
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "/images/midas/06.webp",
+          "alt": "Logo mark construction, showing T plus M plus M",
+          "wide": true
+        },
+        {
+          "src": "/images/midas/05.webp",
+          "alt": "Logotype and logo mark side by side"
+        },
+        {
+          "src": "/images/midas/07.webp",
+          "alt": "Horizontal logo in three colour versions"
+        },
+        {
+          "src": "/images/midas/08.webp",
+          "alt": "Vertical logo in three colour versions"
+        },
+        {
+          "src": "/images/midas/11.webp",
+          "alt": "Logo and pattern on burgundy, gold and bronze"
+        },
+        {
+          "src": "/images/midas/14.webp",
+          "alt": "Colour palette of burgundy brown, golds, bronze and neutrals",
+          "wide": true
+        },
+        {
+          "src": "/images/midas/15.webp",
+          "alt": "Montserrat type specimen on bronze"
+        },
+        {
+          "src": "/images/midas/16.webp",
+          "alt": "Photography direction"
+        },
+        {
+          "src": "/images/midas/17.webp",
+          "alt": "Logo in use on a website, a phone and business cards",
+          "wide": true
+        }
+      ]
+    }
+  ],
+  "order": 4
+}

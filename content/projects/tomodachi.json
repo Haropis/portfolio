@@ -1,0 +1,52 @@
+{
+  "title": "Tomodachi DAO",
+  "show": true,
+  "featured": false,
+  "summary": "Banners and event graphics around a wordmark that smiles.",
+  "disciplines": [
+    "brand",
+    "social"
+  ],
+  "year": "2025",
+  "color": "#4da0f2",
+  "cover": {
+    "layout": "fit",
+    "images": [
+      "/images/tomodachi/04.webp"
+    ],
+    "alt": "Tomodachi wordmark with a smile under the letters, white on blue"
+  },
+  "facts": {
+    "Client": "Tomodachi DAO",
+    "Scope": "Banners, event post",
+    "Tools": "Figma"
+  },
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/223276299/Brand-Design-Tomodachi-DAO"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "/images/tomodachi/04.webp",
+          "alt": "Tomodachi wordmark on blue",
+          "wide": true
+        },
+        {
+          "src": "/images/tomodachi/02.webp",
+          "alt": "We Are Tomodachi banner on pale grey",
+          "wide": true
+        },
+        {
+          "src": "/images/tomodachi/03.webp",
+          "alt": "Event post for an AMA with Deadnads"
+        }
+      ]
+    }
+  ],
+  "order": 15
+}
