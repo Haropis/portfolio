@@ -27,7 +27,9 @@
     }
   ],
   "accent": "#121316",
-  "highlight": "#d3a13f",
+  "red": "#e5352b",
+  "green": "#12a150",
+  "blue": "#2f62f0",
   "url": "https://thedesignguild.xyz",
   "description": "The Design Guild is a design studio in Lagos, Nigeria, for brands, packaging, social media, print, web and mobile interfaces, and motion.",
   "shareImage": "/images/share.png"
