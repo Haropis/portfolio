@@ -59,7 +59,7 @@ collections:
         display_fields: ['items.*.name']
         search_fields: ['items.*.name']
       - { name: year, label: Year, widget: string, required: false }
-      - { name: color, label: Colour behind the cover, widget: color, default: '#eee9e4', required: false, hint: Shows around images that don't fill the frame. The page itself takes the colour of the first discipline. }
+      - { name: color, label: Colour behind the cover, widget: color, default: '#eee9e4', required: false, hint: Shows around images that don't fill the frame. }
       - name: cover
         label: Cover
         widget: object
@@ -205,7 +205,7 @@ singletons:
         fields:
           - { name: label, label: Name, widget: string }
           - { name: url, label: Address, widget: string, type: url }
-      - { name: accent, label: Main colour, widget: color, hint: 'Used on the studio, services and contact pages. Deep colours match the rest of the site.' }
+      - { name: accent, label: Dark background, widget: color, hint: 'Behind the top of every page. Keep it near black so the words stay easy to read.' }
       - { name: red, label: Red, widget: color, hint: 'Brand red. The illustrations, lines and buttons all use these three colours.' }
       - { name: green, label: Green, widget: color }
       - { name: blue, label: Blue, widget: color }
@@ -313,7 +313,6 @@ singletons:
               - { label: Green, value: green }
               - { label: Blue, value: blue }
             hint: Colours its lines and buttons. The picture keeps its own colours.
-          - { name: color, label: Background, widget: color, hint: Near-black colours match the rest of the site. }
           - { name: text, label: One-line description, widget: string }
           - { name: heading, label: Headline on its own page, widget: string, required: false }
           - { name: about, label: Introduction on its own page, widget: text, required: false }

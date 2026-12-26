@@ -1,10 +1,10 @@
 @font-face{font-family:"Mona Sans";src:url(fonts/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 @view-transition{navigation:auto}
-/* Registered so that everything using the field colour changes together. */
+/* Registered so that everything using these colours changes together. */
 @property --field{syntax:"<color>";inherits:true;initial-value:#121316}
 @property --hot{syntax:"<color>";inherits:true;initial-value:#e5352b}
 :root{color-scheme:light;--hot:var(--red);--ink:#121316;--soft:#5f636b;--rule:#12131622;--pale:#f2f2f1;--line:color-mix(in srgb,var(--on) 18%,transparent);--r:14px;--rs:10px;--ease:cubic-bezier(.65,0,.35,1)}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;--press:color-mix(in srgb,var(--hot) 80%,#000)}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Mona Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
@@ -27,9 +27,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 .acts{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:12px 24px;border-radius:var(--rs);background:var(--ink);color:#fff;border:1px solid transparent;font-weight:500;text-decoration:none;cursor:pointer;transition:background-color .25s,color .25s}
-.btn:hover{background:var(--hot);color:#fff}
-.field .btn{background:#fff;color:var(--ink)}.field .btn:hover{background:var(--hot);color:#fff}
-.sheetform .btn{background:var(--ink);color:#fff}.sheetform .btn:hover{background:var(--hot);color:#fff}
+.btn:hover{background:var(--press);color:#fff}
+.field .btn{background:#fff;color:var(--ink)}.field .btn:hover{background:var(--press);color:#fff}
+.sheetform .btn{background:var(--ink);color:#fff}.sheetform .btn:hover{background:var(--press);color:#fff}
 .sheetform .btn.line{background:none;border-color:var(--rule);color:var(--ink)}.sheetform .btn.line:hover{border-color:var(--ink)}
 .mail{font-weight:500;font-size:clamp(17px,1.5vw,20px);overflow-wrap:anywhere}
 
@@ -53,7 +53,7 @@ a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 .menu a{font-size:26px;font-weight:520;letter-spacing:-.02em;text-decoration:none;padding:15px 0;border-top:1px solid var(--line)}
 
 /* The hero. Every row has a fixed size, so nothing moves when the discipline changes. */
-main:has([data-hero]),[data-page]:has([data-hero]),main:has([data-work]),[data-page]:has([data-work]){transition:--field 1.1s var(--ease),--hot 1.1s var(--ease)}
+main:has([data-hero]),[data-page]:has([data-hero]),main:has([data-work]),[data-page]:has([data-work]){transition:--hot 1.1s var(--ease)}
 .hero{padding-block:0 32px}
 .hero .in{display:grid;grid-template:"say stage" 1fr "pick pick" auto/minmax(0,1.24fr) minmax(0,1fr);gap:0 3vw;min-height:min(calc(100svh - 108px),820px)}
 .say{grid-area:say;align-self:center}

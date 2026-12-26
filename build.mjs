@@ -21,7 +21,7 @@ writeFileSync(new URL(`${out}/shapes.js`, import.meta.url), read('src/shapes.js'
 const { drawing, picture: scene, poses } = await import(`./${out}/shapes.js`);
 site.socials = (site.socials || []).filter(s => s.label && web(s.url));
 site.disciplines = json('content/disciplines.json').items.filter(d => d.id && d.name)
-  .map(d => ({ ...d, id: d.id.toLowerCase().replace(/[^a-z0-9]+/g, '-'), picture: poses[d.picture] ? d.picture : 'brand', color: hex(d.color, site.accent), lead: ['red', 'green', 'blue'].includes(d.lead) ? d.lead : 'red', services: d.services || [], fit: d.fit || [] }));
+  .map(d => ({ ...d, id: d.id.toLowerCase().replace(/[^a-z0-9]+/g, '-'), picture: poses[d.picture] ? d.picture : 'brand', lead: ['red', 'green', 'blue'].includes(d.lead) ? d.lead : 'red', services: d.services || [], fit: d.fit || [] }));
 const disc = Object.fromEntries(site.disciplines.map(d => [d.id, d]));
 const projects = readdirSync(new URL('content/projects', import.meta.url)).filter(f => f.endsWith('.json'))
   .map(f => ({ ...json('content/projects/' + f), slug: f.slice(0, -5) }))
@@ -85,7 +85,7 @@ const foot = () => `<footer class="band foot"><div class="in"><div>${emblem('big
 /* Pages */
 
 const portrait = (extra = '') => aboutText.portrait ? `<img src="${img(aboutText.portrait)}" alt="${esc(aboutText.portraitAlt)}" ${extra}>` : '';
-const pick = (d, i, on) => `<button type="button" data-id="${d.id}" data-pose="${d.picture}" data-tone="${tone(d.color, d.lead)}" data-makes="${esc(d.makes)}" data-name="${esc(d.name)}" data-text="${esc(d.text)}" aria-pressed="${on}">${esc(d.name)}</button>`;
+const pick = (d, i, on) => `<button type="button" data-id="${d.id}" data-pose="${d.picture}" data-tone="${tone(site.accent, d.lead)}" data-makes="${esc(d.makes)}" data-name="${esc(d.name)}" data-text="${esc(d.text)}" aria-pressed="${on}">${esc(d.name)}</button>`;
 const home = () => `${head('', '')}
 <section class="band hero field" data-hero><div class="in">
   <div class="say"><h1><span class="unseen">${esc(site.name)} ${esc(homeText.verb)} ${site.disciplines.map(d => esc(d.makes)).join(', ')}</span><span aria-hidden="true">${esc(site.name)}</span><span class="niche" aria-hidden="true">${esc(homeText.verb)} <b data-word>${esc(site.disciplines[0].makes)}</b><i class="dot"></i></span></h1>
@@ -109,15 +109,15 @@ const services = () => `${head('services/', site.accent)}<section class="band in
 <section class="does">${rows()}</section>${method()}${contactBand()}${foot()}`;
 
 const service = (d, i) => { const next = site.disciplines[(i + 1) % site.disciplines.length], seen = projects.filter(p => p.disciplines.includes(d.id)).slice(0, 4);
-  return `${head('services/', d.color, d.lead)}<section class="band servicepage field" style="${tone(d.color, d.lead)}"><div class="in"><div><p class="kind"><a href="${to('services/')}">Services</a> <span aria-hidden="true">/</span> ${esc(d.name)}</p><h1>${esc(d.heading || d.name)}</h1><p class="big">${esc(d.about || d.text)}</p>
+  return `${head('services/', site.accent, d.lead)}<section class="band servicepage field" style="${tone(site.accent, d.lead)}"><div class="in"><div><p class="kind"><a href="${to('services/')}">Services</a> <span aria-hidden="true">/</span> ${esc(d.name)}</p><h1>${esc(d.heading || d.name)}</h1><p class="big">${esc(d.about || d.text)}</p>
   <p class="acts">${startButton(d.id)}${seen.length ? `<a class="more" href="${to('work/', d.id)}">See the work</a>` : ''}</p></div><div class="stage">${figure(d.picture)}</div></div></section>
 <section class="band"><div class="in pair"><div><h2>${esc(servicesText.getHeading)}</h2><ul class="points">${d.services.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
   ${d.fit.length ? `<div><h2>${esc(servicesText.fitHeading)}</h2><ul class="points">${d.fit.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}</div></section>
 ${seen.length ? `<section class="band"><div class="in"><div class="lead"><h2>${esc(servicesText.workHeading)}</h2><a class="more" href="${to('work/', d.id)}">All ${esc(d.name.replace(/^[A-Z][a-z]/, m => m.toLowerCase()))} work ${arrow}</a></div><div class="tiles">${seen.map(tile).join('')}</div></div></section>` : ''}
-${method()}<a class="band next field" href="${to(`services/${next.id}/`)}" style="${tone(next.color, next.lead)}"><span class="in"><i>Next service</i><b>${esc(next.name)}</b>${arrow}</span></a>${contactBand(d.id)}${foot()}`; };
+${method()}<a class="band next field" href="${to(`services/${next.id}/`)}" style="${tone(site.accent, next.lead)}"><span class="in"><i>Next service</i><b>${esc(next.name)}</b>${arrow}</span></a>${contactBand(d.id)}${foot()}`; };
 
 const work = () => { const used = site.disciplines.filter(d => projects.some(p => p.disciplines.includes(d.id)));
-  const every = { id: '', name: 'All work', picture: site.disciplines[0].picture, color: site.accent, lead: 'red', makes: '', text: homeText.workText || '' };
+  const every = { id: '', name: 'All work', picture: site.disciplines[0].picture, lead: 'red', makes: '', text: homeText.workText || '' };
   return `${head('work/', '')}<div class="workpage"><section class="band hero short field" data-work><div class="in">
   <div class="say"><h1 data-word>${every.name}</h1><p class="line" data-line>${esc(every.text)}</p></div>
   <div class="stage">${toy(every.picture, 'w')}</div>
@@ -162,7 +162,6 @@ const block = {
 for (const p of projects) {
   p.disciplines = [p.disciplines || []].flat().filter(d => disc[d] || warn(`${p.slug}: there is no "${d}" discipline`));
   p.color = hex(p.color, '#eceded');
-  p.tone = disc[p.disciplines[0]]?.color || site.accent;
   p.lead = disc[p.disciplines[0]]?.lead;
   p.cover = { layout: 'fill', ...p.cover };
   p.cover.images = [p.cover.images || []].flat().filter(Boolean);
@@ -173,11 +172,11 @@ for (const p of projects) {
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const project = (p, i) => { const next = projects[(i + 1) % projects.length];
-  return `${head('', p.tone, p.lead)}<article><section class="band ph field" style="${tone(p.tone, p.lead)}"><div class="in"><div><h1>${esc(p.title)}</h1><p class="big">${esc(p.summary)}</p></div>
+  return `${head('', site.accent, p.lead)}<article><section class="band ph field" style="${tone(site.accent, p.lead)}"><div class="in"><div><h1>${esc(p.title)}</h1><p class="big">${esc(p.summary)}</p></div>
   <dl>${Object.entries({ Discipline: names(p), ...p.facts, Year: p.year }).filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   <div class="lead-art ${p.cover.images.length === 1 ? 'has-img' : ''}" style="background:${p.color}">${cover(p)}</div>${p.links.map(l => `<p class="acts"><a class="btn" href="${esc(l.url)}">${esc(l.label)} ${arrow}</a></p>`).join('')}</div></section>
   <section class="band"><div class="in blocks">${p.blocks.map(b => block[b.type](b)).join('')}</div></section></article>
-  <a class="band next field" href="${to(`work/${next.slug}/`)}" style="${tone(next.tone, next.lead)}"><span class="in"><i>Next project</i><b>${esc(next.title)}</b>${arrow}</span></a>${foot()}`; };
+  <a class="band next field" href="${to(`work/${next.slug}/`)}" style="${tone(site.accent, next.lead)}"><span class="in"><i>Next project</i><b>${esc(next.title)}</b>${arrow}</span></a>${foot()}`; };
 
 const lost = () => `${head('', site.accent)}<section class="band lost field" style="${tone(site.accent)}"><div class="in"><h1>This page isn't here</h1><p class="big">The link may be old, or the project may have moved.</p><p class="acts"><a class="btn" href="${to('work/')}">See all work ${arrow}</a></p></div></section>${foot()}`;
 
