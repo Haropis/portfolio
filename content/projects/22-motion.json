@@ -1,0 +1,13 @@
+{
+  "slug": "sample-motion",
+  "title": "Motion reel",
+  "summary": "Holds the space for your reel.",
+  "disciplines": ["motion"],
+  "placeholder": true,
+  "color": "#5fdcd0",
+  "art": "loop",
+  "facts": { "Status": "Placeholder" },
+  "blocks": [
+    { "type": "text", "title": "Your project goes here", "body": "Add an MP4, or a YouTube or Vimeo link, and it plays right here. A 30 to 60 second reel first, then single pieces underneath." }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "haropis-mark",
+  "title": "Haropis mark",
+  "summary": "Eight pieces and one empty square. It also runs this website.",
+  "disciplines": [
+    "brand",
+    "motion"
+  ],
+  "color": "#ffc800",
+  "art": "mark",
+  "facts": {
+    "Client": "Haropis",
+    "Role": "Identity",
+    "Parts": "Two octagons, six bars"
+  },
+  "blocks": [
+    {
+      "type": "takeapart",
+      "title": "Take it apart",
+      "body": "Drag the slider. The bars and octagons separate, and the square they leave in the middle is the only part that was never drawn."
+    },
+    {
+      "type": "colorways",
+      "title": "On colour"
+    },
+    {
+      "type": "poses",
+      "title": "The same eight pieces",
+      "body": "Every discipline on this site is drawn by rearranging the mark. Nothing is added or taken away."
+    }
+  ],
+  "featured": true
+}

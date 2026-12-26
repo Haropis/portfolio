@@ -1,0 +1,13 @@
+{
+  "slug": "face-flow",
+  "title": "Face Flow",
+  "summary": "Voice and video calls in as few screens as possible.",
+  "disciplines": ["uiux"],
+  "color": "#242424",
+  "cover": { "src": "face-flow/cover.webp", "alt": "Face Flow call screens with participant tiles and call controls", "fit": "cover" },
+  "facts": { "Role": "UX/UI designer", "Scope": "Web app", "Work": "Research, wireframes, prototype, usability testing" },
+  "links": [{ "label": "Open the design file", "url": "https://bit.ly/faceflow" }],
+  "blocks": [
+    { "type": "text", "title": "Fewer screens, fewer clicks", "body": "Face Flow connects families, friends and colleagues by voice and video, wherever they are. I designed the whole interface around a small number of screens, to cut the clicks while keeping every feature a call needs." }
+  ]
+}

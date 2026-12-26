@@ -1,0 +1,54 @@
+{
+  "slug": "sees",
+  "title": "SEES UNILAG",
+  "summary": "Brand guidelines for an engineering students’ union.",
+  "disciplines": [
+    "brand"
+  ],
+  "year": "2025",
+  "color": "#04402f",
+  "facts": {
+    "Client": "SEES, University of Lagos",
+    "Scope": "Logo usage, style guide",
+    "Tools": "Figma"
+  },
+  "cover": {
+    "src": "sees/02.webp",
+    "alt": "S.E.E.S Brand Identity Style Guide cover in deep green",
+    "fit": "cover"
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "title": "A chip at the centre",
+      "body": "SEES represents the Electrical, Electronics and Computer Engineering students of the University of Lagos. Its logo has a chip in the middle. The guide sets how the logo, its clear space and its tagline are used, so each new team can keep it consistent."
+    },
+    {
+      "type": "grid",
+      "items": [
+        {
+          "src": "sees/06.webp",
+          "alt": "SEES logo page with a note on the chip"
+        },
+        {
+          "src": "sees/07.webp",
+          "alt": "Clear space diagram"
+        },
+        {
+          "src": "sees/08.webp",
+          "alt": "Logo with the tagline Innovate, Engineer, Excel"
+        },
+        {
+          "src": "sees/05.webp",
+          "alt": "Logo and usage guidelines divider"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "See it on Behance",
+      "url": "https://www.behance.net/gallery/236203007/Brand-Guidelines-SEES-UNILAG"
+    }
+  ]
+}
