@@ -207,6 +207,7 @@ singletons:
           - { name: label, label: Name, widget: string }
           - { name: url, label: Address, widget: string, type: url }
       - { name: accent, label: Main colour, widget: color, hint: Used on the about and contact pages. Deep colours match the rest of the site. }
+      - { name: highlight, label: Highlight colour, widget: color, hint: 'The jagged line, the typing dot and buttons under the pointer.' }
       - { name: url, label: Website address, widget: string, type: url }
       - { name: description, label: Description for search engines, widget: text, required: false }
       - { name: shareImage, label: Image shown when the site is shared, widget: image, required: false, hint: 1200 by 630 pixels works best. }
@@ -282,7 +283,7 @@ singletons:
               - { label: Poster, value: print }
               - { label: Browser and phone, value: uiux }
               - { label: Video player, value: motion }
-          - { name: makes, label: Word in the home page headline, widget: string }
+          - { name: makes, label: Words typed in the home page headline, widget: string, hint: Up to about 16 letters fits on a phone. }
           - { name: color, label: Colour, widget: color, hint: Deep colours match the rest of the site. }
           - { name: text, label: One-line description, widget: string }
           - { name: services, label: Services, label_singular: Service, widget: list, field: { name: service, label: Service, widget: string } }

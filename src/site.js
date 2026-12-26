@@ -1,29 +1,36 @@
-import { poses, points } from './shapes.js';
+import { LOGO_AT, poses, path } from './shapes.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* The illustration. Each shape keeps its colour and flows to its next outline. */
+/* The illustration: every shape flows to its next outline and colour */
 
-const ease = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-const TIME = 1300, LAG = 45;
+const ease = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, mix = (a, b, k) => a + (b - a) * k;
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const size = pts => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)); };
+const state = name => poses[name].map((q, i) => ({ o: q.o, points: q.points, big: size(q.points) > 9000 || (i >= LOGO_AT && i < LOGO_AT + 4), fill: [q.fill[0], q.fill[1] || q.fill[0]].map(rgb) }));
+const TIME = 1100, LAG = 3;
 
 function makeToy(svg) {
-  const els = $$('polygon', svg), at = poses[svg.dataset.pose].map(q => q.map(p => [...p]));
-  let raf = 0, seen = false;
+  const els = $$('polygon', svg), stops = els.map(e => [...$(e.getAttribute('fill').slice(4, -1), svg).children]);
+  let at = state(svg.dataset.pose), raf = 0, seen = false;
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(svg);
   return {
     get seen() { return seen; },
     pose(name) {
-      const from = at.map(q => q.map(p => [...p])), to = poses[name], start = performance.now(), end = still.matches ? 0 : TIME;
+      const from = at, to = state(name), start = performance.now();
       cancelAnimationFrame(raf);
       const step = now => {
         let busy = false;
-        els.forEach((el, i) => {
-          const t = end ? Math.max(0, Math.min(1, (now - start - i * LAG) / (end - LAG * els.length))) : 1, k = ease(t);
+        at = to.map((b, i) => {
+          const a = from[i], t = still.matches ? 1 : Math.max(0, Math.min(1, (now - start - i * LAG) / TIME)), k = ease(t);
           if (t < 1) busy = true;
-          at[i].forEach((p, n) => { p[0] = from[i][n][0] + (to[i][n][0] - from[i][n][0]) * k; p[1] = from[i][n][1] + (to[i][n][1] - from[i][n][1]) * k; });
-          el.setAttribute('points', points(at[i]));
+          if (!a.o && !b.o) return b;
+          // Objects and the logo stay solid. Small details fade while they travel, so the middle stays clean.
+          const q = t === 1 ? b : { big: b.big, o: mix(a.o, b.o, k) * (a.big || b.big ? 1 : 1 - .96 * Math.sin(Math.PI * k)), points: a.points.map((p, n) => [mix(p[0], b.points[n][0], k), mix(p[1], b.points[n][1], k)]), fill: a.fill.map((c, n) => c.map((v, m) => mix(v, b.fill[n][m], k))) };
+          els[i].setAttribute('points', path(q)); els[i].setAttribute('opacity', q.o);
+          q.fill.forEach((c, n) => stops[i][n].setAttribute('stop-color', `rgb(${c.map(Math.round).join()})`));
+          return q;
         });
         if (busy) raf = requestAnimationFrame(step);
       };
@@ -32,38 +39,48 @@ function makeToy(svg) {
   };
 }
 
-// Swap words where they stand: fade out, change, fade in.
-function swap(el, text) {
-  if (el.textContent === text && !el.fading) return;
-  el.fading?.cancel();
-  if (still.matches) { el.textContent = text; return; }
-  const out = el.fading = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-in', fill: 'forwards' });
-  out.onfinish = () => { el.textContent = text; out.cancel(); el.fading = null; el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' }); };
-}
+/* Words */
 
-const makeStage = (el, word) => {
-  const toy = makeToy($('[data-toy]', el)), page = el.closest('main'), buttons = $$('[data-id]', el);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let typing = 0;
+// Rub out the old words, type the new ones, then show the line below at once.
+async function type(word, line, text, after) {
+  const mine = ++typing, box = word.parentElement;
+  line.classList.add('off'); box.classList.add('busy');
+  if (!still.matches) {
+    while (word.textContent && !text.startsWith(word.textContent)) { word.textContent = word.textContent.slice(0, -1); await wait(26); if (mine !== typing) return; }
+    await wait(120);
+    while (mine === typing && word.textContent !== text) { word.textContent = text.slice(0, word.textContent.length + 1); await wait(62); }
+    if (mine !== typing) return;
+  }
+  word.textContent = text; line.textContent = after;
+  line.classList.remove('off'); box.classList.remove('busy');
+}
+const swap = (el, text) => { if (el.textContent === text) return; el.textContent = text; if (!still.matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); };
+
+const makeStage = (el, typed) => {
+  const toy = makeToy($('[data-toy]', el)), page = el.closest('main'), buttons = $$('[data-id]', el), word = $('[data-word]', el), line = $('[data-line]', el);
   return { toy, buttons, show(b) {
     buttons.forEach(o => o.setAttribute('aria-pressed', o === b));
-    swap($('[data-word]', el), b.dataset[word]); swap($('[data-line]', el), b.dataset.text);
+    if (typed) type(word, line, b.dataset.makes, b.dataset.text); else { swap(word, b.dataset.name); swap(line, b.dataset.text); }
     page.style.cssText = b.dataset.tone; toy.pose(b.dataset.pose);
   } };
 };
 
 for (const el of $$('[data-hero]')) {
-  const { toy, buttons, show } = makeStage(el, 'makes'), hold = $('[data-hold]', el);
+  const { toy, buttons, show } = makeStage(el, true), hold = $('[data-hold]', el);
   let n = 0, playing = !still.matches, last = performance.now();
   const go = i => { n = i; last = performance.now(); show(buttons[i]); };
   const set = p => { playing = p; hold.setAttribute('aria-label', p ? 'Pause the animation' : 'Play the animation'); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
   buttons.forEach((b, i) => b.addEventListener('click', () => { set(false); go(i); }));
   hold.addEventListener('click', () => { set(!playing); if (playing) go((n + 1) % buttons.length); });
   set(playing); el.closest('main').style.cssText = buttons[0].dataset.tone;
-  setInterval(() => { if (playing && toy.seen && !document.hidden && performance.now() - last > 4200) go((n + 1) % buttons.length); }, 200);
+  setInterval(() => { if (playing && toy.seen && !document.hidden && performance.now() - last > 5400) go((n + 1) % buttons.length); }, 200);
 }
 
 /* Work filter */
 
-const workPage = $('.workpage'), workStage = workPage && makeStage($('[data-work]'), 'name');
+const workPage = $('.workpage'), workStage = workPage && makeStage($('[data-work]'));
 function filter(id) {
   if (!workPage) return;
   const b = workStage.buttons.find(o => o.dataset.id === id) || workStage.buttons[0], known = b.dataset.id;

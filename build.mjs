@@ -2,7 +2,7 @@
 //   node build.mjs            the real site, one page per project
 //   node build.mjs --single   one self-contained page in preview/, for sharing drafts
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
-import { figure, fills, pieces, poses } from './src/shapes.js';
+import { drawing, picture as scene, poses } from './src/shapes.js';
 
 const single = process.argv.includes('--single');
 const out = single ? 'preview' : 'dist';
@@ -12,7 +12,8 @@ const warn = m => console.warn('Note: ' + m);
 const hex = (c, fallback) => /^#[0-9a-f]{6}$/i.test(c || '') ? c : fallback;
 const web = u => /^https?:\/\//i.test(u || '') ? u : '';
 const [site, homeText, aboutText, contactText] = ['settings', 'home', 'about', 'contact'].map(f => json(`content/${f}.json`));
-site.accent = hex(site.accent, '#4a1022');
+site.accent = hex(site.accent, '#15171c');
+site.highlight = hex(site.highlight, '#ff6a2b');
 site.socials = (site.socials || []).filter(s => s.label && web(s.url));
 site.disciplines = json('content/disciplines.json').items.filter(d => d.id && d.name)
   .map(d => ({ ...d, id: d.id.toLowerCase().replace(/[^a-z0-9]+/g, '-'), picture: poses[d.picture] ? d.picture : 'brand', color: hex(d.color, site.accent), services: d.services || [] }));
@@ -22,9 +23,9 @@ const projects = readdirSync(new URL('content/projects', import.meta.url)).filte
   .filter(p => p.show && p.title)
   .sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.title.localeCompare(b.title));
 const dark = c => { const n = parseInt(c.slice(1), 16); return (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 < 120; };
-const tone = c => `--field:${c};--on:${dark(c) ? '#fbf5ee' : '#1c1214'}`;
+const tone = c => `--field:${c};--on:${dark(c) ? '#ffffff' : '#15171c'}`;
 const paras = s => String(s ?? '').split(/\n\n+/).map(t => `<p>${esc(t)}</p>`).join('');
-const arrow = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const arrow = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
 
 let root = './';
 const to = (path, filter) => single
@@ -40,7 +41,8 @@ const picture = (i, extra = '') => `<img src="${img(i.src)}" alt="${esc(i.alt ||
 
 /* Covers */
 
-const toy = name => `<svg class="fig toy" data-toy data-pose="${name}" viewBox="0 0 540 540" aria-hidden="true">${pieces(name)}</svg>`;
+const figure = name => `<img class="fig" src="${root}art/${name}.svg" alt="" width="600" height="600" loading="lazy" decoding="async">`;
+const toy = (name, id) => `<svg class="toy" data-toy data-pose="${name}" viewBox="0 0 600 600" aria-hidden="true">${drawing(name, { every: true, id })}</svg>`;
 const cover = p => {
   const { layout, images, alt } = p.cover;
   if (!images.length) return `<div class="art lettering"><b>${esc(p.title)}</b></div>`;
@@ -57,14 +59,15 @@ const names = p => p.disciplines.map(d => disc[d].name).join(', ');
 const tile = p => `<a class="tile" href="${to(`work/${p.slug}/`)}" data-d="${p.disciplines.join(' ')}">
   <span class="frame" style="background:${p.color}">${cover(p)}</span>
   <span class="cap"><b>${esc(p.title)}</b><i>${esc(names(p))}</i></span><span class="sum">${esc(p.summary)}</span></a>`;
-const contactBand = () => `<section class="band ask field" style="${tone(site.accent)}"><div class="in"><h2>${esc(homeText.askHeading)}</h2>
+const contactBand = () => `<section class="band ask"><div class="in"><h2>${esc(homeText.askHeading)}</h2>
   <p>${esc(homeText.askText)}</p>
-  <p class="acts"><a class="btn" href="${to('contact/')}">${esc(homeText.askButton)} ${arrow}</a><a class="mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div></section>`;
+  <p class="acts"><a class="btn" href="${to('contact/')}">${esc(homeText.askButton)} ${arrow}</a><a class="mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div>${emblem('crop')}</section>`;
 const mark = 'M0 0H140V260L0 411ZM419 0H590L140 488V750H0V452ZM625 0H675V740L534 600V440H226L351 300H534V98ZM190 466H361L647 750H473Z';
-const logo = () => (site.logo ? `<img src="${img(site.logo)}" alt="">` : `<svg viewBox="0 0 675 750" aria-hidden="true"><path d="${mark}" fill="currentColor"/></svg>`) + `<span>${esc(site.name)}</span>`;
+const emblem = (cls = '') => site.logo ? `<img class="${cls}" src="${img(site.logo)}" alt="">` : `<svg class="${cls}" viewBox="0 0 675 750" aria-hidden="true"><path d="${mark}" fill="currentColor"/></svg>`;
+const logo = () => emblem() + `<span>${esc(site.name)}</span>`;
 const head = (current, field) => `<header class="band top field" ${field ? `style="${tone(field)}"` : ''}><nav class="in" aria-label="Main"><a class="home" href="${to('')}">${logo()}</a>
   <span class="links">${[['work/', 'Work'], ['about/', 'About'], ['contact/', 'Contact']].map(([u, l]) => `<a href="${to(u)}"${current === u ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</span></nav></header>`;
-const foot = () => `<footer class="band foot"><div class="in"><div><p class="home">${logo()}</p><p>${esc(site.fullName)}<br>${[site.studio, site.location].filter(Boolean).map(esc).join(', ')}</p></div>
+const foot = () => `<footer class="band foot"><div class="in"><div>${emblem('big')}<p>${esc(site.fullName)}<br>${[site.studio, site.location].filter(Boolean).map(esc).join(', ')}</p></div>
   <ul><li><a href="${to('work/')}">Work</a></li><li><a href="${to('about/')}">About</a></li><li><a href="${to('contact/')}">Contact</a></li></ul>
   <ul>${site.socials.map(s => `<li><a href="${esc(s.url)}" rel="me">${esc(s.label)}</a></li>`).join('')}</ul></div></footer>`;
 
@@ -74,15 +77,15 @@ const portrait = (extra = '') => aboutText.portrait ? `<img src="${img(aboutText
 const pick = (d, i, on) => `<button type="button" data-id="${d.id}" data-pose="${d.picture}" data-tone="${tone(d.color)}" data-makes="${esc(d.makes)}" data-name="${esc(d.name)}" data-text="${esc(d.text)}" aria-pressed="${on}">${esc(d.name)}</button>`;
 const home = () => `${head('', '')}
 <section class="band hero field" data-hero><div class="in">
-  <div class="say"><h1><span>${esc(site.name)} ${esc(homeText.verb)}</span> <span data-word>${esc(site.disciplines[0].makes)}</span></h1>
+  <div class="say"><h1><span class="unseen">${esc(site.name)} ${esc(homeText.verb)} ${site.disciplines.map(d => esc(d.makes)).join(', ')}</span><span aria-hidden="true">${esc(site.name)} ${esc(homeText.verb)}</span><span class="niche" aria-hidden="true"><b data-word>${esc(site.disciplines[0].makes)}</b><i class="dot"></i></span></h1>
     <p class="line" data-line>${esc(site.disciplines[0].text)}</p>
     <p class="acts"><a class="btn" href="${to('work/')}">${esc(homeText.button)} ${arrow}</a></p></div>
-  <div class="stage">${toy(site.disciplines[0].picture)}</div>
+  <div class="stage">${toy(site.disciplines[0].picture, 'h')}</div>
   <div class="pick" role="group" aria-label="Choose a discipline">${site.disciplines.map((d, i) => pick(d, i, !i)).join('')}<button type="button" class="hold" data-hold aria-label="Pause the animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2.5v14H7zM14.5 5H17v14h-2.5z"/></svg></button></div>
 </div></section>
 <section class="band"><div class="in"><div class="lead"><h2>${esc(homeText.workHeading)}</h2><a class="more" href="${to('work/')}">All projects ${arrow}</a></div>
   <div class="tiles mixed">${projects.filter(p => p.featured).map(tile).join('')}</div></div></section>
-<section class="band does"><div class="in"><h2>${esc(homeText.servicesHeading)}</h2><div class="cards">${site.disciplines.map(d => `<a class="card field" href="${projects.some(p => p.disciplines.includes(d.id)) ? to('work/', d.id) : to('contact/')}" style="${tone(d.color)}">${figure(d.picture)}<b>${esc(d.name)}</b><span>${d.services.map(esc).join(', ')}</span></a>`).join('')}</div></div></section>
+<section class="does"><h2 class="band">${esc(homeText.servicesHeading)}</h2>${site.disciplines.map(d => `<a class="band do field" href="${projects.some(p => p.disciplines.includes(d.id)) ? to('work/', d.id) : to('contact/')}" style="${tone(d.color)}"><span class="in">${figure(d.picture)}<b>${esc(d.name)}</b><span>${d.services.map(esc).join(', ')}</span>${arrow}</span></a>`).join('')}</section>
 <section class="band who"><div class="in">${portrait('loading="lazy"')}
   <div><h2>${esc(homeText.introHeading)}</h2>${paras(homeText.introText)}<p class="acts"><a class="btn" href="${to('about/')}">More about me ${arrow}</a></p></div></div></section>
 ${contactBand()}${foot()}`;
@@ -91,7 +94,7 @@ const work = () => { const used = site.disciplines.filter(d => projects.some(p =
   const every = { id: '', name: 'All work', picture: site.disciplines[0].picture, color: site.accent, makes: '', text: homeText.workText || '' };
   return `${head('work/', '')}<div class="workpage"><section class="band hero short field" data-work><div class="in">
   <div class="say"><h1 data-word>${every.name}</h1><p class="line" data-line>${esc(every.text)}</p></div>
-  <div class="stage">${toy(every.picture)}</div>
+  <div class="stage">${toy(every.picture, 'w')}</div>
   <div class="pick" role="group" aria-label="Filter by discipline">${[every, ...used].map((d, i) => pick(d, i, !i)).join('')}</div></div></section>
 <section class="band"><div class="in"><p class="count" role="status" data-count></p>
   <div class="tiles" data-list>${projects.map(tile).join('')}</div></div></section></div>${contactBand()}${foot()}`; };
@@ -165,13 +168,12 @@ ${extra}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(path ? title : site.name)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
 ${site.url ? `<link rel="canonical" href="${base}${path}"><meta property="og:url" content="${base}${path}"><meta property="og:image" content="${new URL(img(site.shareImage || '/images/share.png').replace(/^[./]*/, ''), base)}"><meta name="twitter:card" content="summary_large_image">\n` : ''}<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${root}fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}style.css">
-<style>:root{${tone(site.accent)}}</style>
+<style>:root{${tone(site.accent)};--hot:${site.highlight}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${fills}
 ${body}
 <script type="module" src="${root}site.js"></script>
 </body>
@@ -182,11 +184,12 @@ const write = (f, s) => { const u = new URL(`${out}/${f}`, import.meta.url); mkd
 rmSync(new URL(out, import.meta.url), { recursive: true, force: true });
 cpSync(new URL('public', import.meta.url), new URL(out, import.meta.url), { recursive: true });
 for (const f of ['style.css', 'site.js', 'shapes.js']) write(f, read('src/' + f));
-write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${site.accent}"/><path transform="translate(7.4 6.5) scale(.0254)" d="${mark}" fill="#fbf5ee"/></svg>`);
+for (const name of Object.keys(poses)) write(`art/${name}.svg`, scene(name));
+write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${site.accent}"/><path transform="translate(7.4 6.5) scale(.0254)" d="${mark}" fill="#ffffff"/></svg>`);
 
 if (single) {
   const body = pages.map(([path, title, fn], i) => `<main data-page="${path.replace(/^work\/(?=.)/, '').replace(/\/$/, '') || 'home'}" data-title="${esc(title)}"${i ? ' hidden' : ''}>${fn()}</main>`).join('\n');
-  write('index.html', doc('', site.name, body, site.description, '<meta name="claude:search" content="Portfolio website draft for a designer. Visitors pick a discipline and watch one illustration melt into the next, then browse projects, case studies, an about page and a contact brief builder. Deep jewel colours, ivory and champagne illustrations, elegant flared lettering.">\n').replace('<a class="skip" href="#main">Skip to content</a>\n', ''));
+  write('index.html', doc('', site.name, body, site.description, '<meta name="claude:search" content="Portfolio website draft for a designer. Visitors pick a discipline and watch one illustration melt into the next, then browse projects, case studies, an about page and a contact brief builder. Dark graphite and deep colour grounds, detailed product illustrations, a typed headline and strong grotesque lettering.">\n').replace('<a class="skip" href="#main">Skip to content</a>\n', ''));
 } else {
   for (const [path, title, fn, desc] of pages) { root = '../'.repeat(path.split('/').length - 1) || './'; write(path + 'index.html', doc(path, title, `<main id="main">${fn()}</main>`, desc)); }
   root = site.url ? new URL(base).pathname : '/';

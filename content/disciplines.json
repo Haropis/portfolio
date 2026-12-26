@@ -5,7 +5,7 @@
       "id": "brand",
       "picture": "brand",
       "makes": "brands",
-      "color": "#4a1022",
+      "color": "#23272f",
       "text": "A name people recognise before they read it.",
       "services": [
         "Logos and marks",
@@ -18,7 +18,7 @@
       "id": "packaging",
       "picture": "packaging",
       "makes": "packaging",
-      "color": "#4c2611",
+      "color": "#40271a",
       "text": "Shelf presence, and all the small print in the right place.",
       "services": [
         "Labels",
@@ -30,8 +30,8 @@
       "name": "Social media",
       "id": "social",
       "picture": "social",
-      "makes": "posts",
-      "color": "#431748",
+      "makes": "campaigns",
+      "color": "#1c3478",
       "text": "Posts that hold together as a feed, not only one at a time.",
       "services": [
         "Post templates",
@@ -43,8 +43,8 @@
       "name": "Print",
       "id": "print",
       "picture": "print",
-      "makes": "print",
-      "color": "#0b3a40",
+      "makes": "flyers & posters",
+      "color": "#123a2d",
       "text": "Paper you want to keep.",
       "services": [
         "Posters and flyers",
@@ -57,7 +57,7 @@
       "id": "uiux",
       "picture": "uiux",
       "makes": "interfaces",
-      "color": "#17295f",
+      "color": "#17455a",
       "text": "Web and mobile, from the first interview to the tested prototype.",
       "services": [
         "User research",
@@ -71,7 +71,7 @@
       "id": "motion",
       "picture": "motion",
       "makes": "motion",
-      "color": "#0f3f2d",
+      "color": "#4c1a18",
       "text": "Still designs, given timing.",
       "services": [
         "Logo animation",
