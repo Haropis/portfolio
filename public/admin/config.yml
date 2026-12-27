@@ -46,7 +46,7 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: show, label: Show on the site, widget: boolean, default: false, required: false, hint: Leave this off until the project is ready. }
-      - { name: featured, label: Feature on the home page, widget: boolean, default: false, required: false }
+      - { name: featured, label: Show first on the home page, widget: boolean, default: false, required: false, hint: 'The home page shows nine projects. Ticked ones come first, then the rest in order.' }
       - { name: summary, label: One-line summary, widget: string, required: false }
       - name: disciplines
         label: Disciplines

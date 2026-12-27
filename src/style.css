@@ -84,7 +84,7 @@ a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 
 /* The work page's hero. Every row has a fixed size, so nothing moves when the discipline changes. */
 .hero{padding-block:0 32px}
-.hero .in{display:grid;grid-template:"say stage" 1fr "pick pick" auto/minmax(0,1.24fr) minmax(0,1fr);gap:0 3vw;min-height:min(calc(100svh - 108px),820px)}
+.hero .in{display:grid;grid-template:"say stage" 1fr/minmax(0,1.24fr) minmax(0,1fr);gap:0 3vw;min-height:min(calc(100svh - 108px),820px)}
 .say{grid-area:say;align-self:center}
 .say h1>span{display:block;white-space:nowrap}
 /* The niche is typed out, underlined by a jagged line as wide as what has been typed. */
@@ -98,35 +98,28 @@ a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 .say .acts{margin-top:28px}
 .stage{grid-area:stage;display:grid;place-items:center}
 .stage .toy{width:min(100%,72svh,660px)}
-/* The disciplines sit on one hairline. A blue line fills over the time each one is on show. */
-.pick{grid-area:pick;display:flex;gap:0 clamp(12px,1.6vw,24px)}
-.pick button{flex:1;position:relative;min-height:56px;padding:14px 0 0;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-weight:500;cursor:pointer;color:color-mix(in srgb,var(--on) 66%,transparent);transition:color .3s}
-.pick button:hover,.pick [aria-pressed=true]{color:var(--on)}
-.pick [aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--shine);transform-origin:left}
-.playing .pick [aria-pressed=true]::after{animation:fill 5.4s linear}
-@keyframes fill{from{transform:scaleX(0)}}
-.pick .hold{flex:none;border:0;padding:0;width:44px;display:grid;place-items:center}
 .hold svg{width:20px;fill:currentColor}
 .short .in{min-height:0;gap:8px 4vw}.short .stage .toy{width:min(100%,360px)}.short h1{white-space:nowrap}
 
 .lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:clamp(28px,4vw,56px)}
 .more{display:inline-flex;gap:8px;align-items:center;font-weight:500;min-height:44px;text-decoration-color:var(--hot);text-decoration-thickness:2px}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4.4vw,72px) clamp(18px,2.4vw,36px)}
-.tile{display:block;text-decoration:none;border-radius:var(--r)}
+/* Projects: pills to filter by, then cards of one size, three across. */
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(24px,2.8vw,40px)}
+.pills button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 20px;border:1px solid var(--rule);border-radius:99px;background:#fff;font-weight:500;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.pills i{font-size:.82em;color:var(--soft);font-variant-numeric:tabular-nums;transition:color .25s}
+.pills button:hover{border-color:var(--ink)}
+.pills [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.pills [aria-pressed=true] i{color:var(--hot)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,3.4vw,52px) clamp(16px,1.9vw,28px)}
+.tile{display:flex;flex-direction:column;text-decoration:none;border-radius:var(--r)}
 .frame{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r);isolation:isolate}
 .art{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .art.contain{object-fit:contain}
 .tile:hover .art{transform:scale(1.025)}
-.cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;margin-top:20px}
-.tile b{font-size:clamp(22px,1.8vw,27px)}
-.cap i,.sum{color:var(--soft)}
-.sum{display:block;margin-top:4px;max-width:36em}
+.tile b{font-size:clamp(20px,1.55vw,23px);margin-top:18px}
+.tile>i,.sum{color:var(--soft)}
+.sum{margin:6px 0 10px;font-size:16px;line-height:1.5;min-height:3em}
+.tile>i{margin-top:auto;font-size:15px}
 .tile:focus-visible{outline-offset:8px}
-.mixed{grid-template-columns:repeat(12,minmax(0,1fr))}
-.mixed .tile{grid-column:span 6}
-.mixed .tile:nth-child(1){grid-column:1/-1}.mixed .tile:nth-child(1) .frame{aspect-ratio:2/1}
-.mixed .tile:nth-child(2),.mixed .tile:nth-child(5){grid-column:span 5}.mixed .tile:nth-child(3),.mixed .tile:nth-child(4){grid-column:span 7}
-.mixed .tile:nth-child(n+2):nth-child(-n+5) .frame{aspect-ratio:auto;height:clamp(260px,34vw,480px)}
 .wall,.wall16,.stack{display:grid;place-items:center;overflow:hidden}
 .wall>div{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6%;width:150%;flex:none;transform:rotate(-9deg)}
 .wall img{aspect-ratio:1;object-fit:cover;width:100%}
@@ -166,7 +159,6 @@ a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 .foot b{display:block;font-size:26px;font-weight:560;letter-spacing:-.025em;margin-bottom:8px}.foot p{color:#ffffffb3}
 .foot a{display:inline-block;padding:7px 0;text-decoration:none}.foot a:hover{text-decoration:underline}
 
-.count{margin-bottom:28px;color:var(--soft)}
 .workpage .band+.band,.workpage .hero~.band{padding-top:clamp(32px,4vw,56px)}
 .intro,.servicepage,.aboutpage,.contactpage,.ph{padding-top:clamp(28px,4vw,64px)}
 .aboutpage .in,.contactpage .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
@@ -228,12 +220,11 @@ figcaption{margin-top:14px;color:var(--soft)}
 .lost{min-height:60vh}
 
 @media(max-width:820px){
-  .hero .in{grid-template:"say" auto "stage" auto "pick" auto/minmax(0,1fr);min-height:0}
+  .hero .in{grid-template:"say" auto "stage" auto/minmax(0,1fr);min-height:0}
   .say h1{font-size:clamp(40px,12.4vw,80px)}
   .line:is(p){margin-top:12px}
   .stage .toy,.short .stage .toy{width:min(74vw,420px);margin-block:6px 18px}
   .short .stage .toy{width:min(52vw,280px)}
-  .tiles .tile{grid-column:1/-1!important}.tile .frame,.mixed .tile .frame{aspect-ratio:4/3!important;height:auto!important}
   .do .in{grid-template-columns:92px minmax(0,1fr) auto;gap:4px 16px}.do .fig{grid-row:1/3}.do b{align-self:end}.do .in>span{grid-column:2;grid-row:2;align-self:start;font-size:15px;line-height:1.4}.do .arrow{grid-row:1/3;grid-column:3;width:24px}
   .crop{right:-34vw;opacity:.7}
   .who .in,.pair,.servicepage .in,.aboutpage .in,.contactpage .in,.cols,.split{grid-template-columns:minmax(0,1fr)}
@@ -246,11 +237,11 @@ figcaption{margin-top:14px;color:var(--soft)}
   .hero2 .say{top:auto;bottom:98px;max-width:none;width:auto;right:var(--x)}.hero2 .line:is(p){margin-top:6px;height:2.9em}
   .kinds{left:auto;right:calc(var(--x) - 10px);bottom:166px}.kinds li:not(:last-child){display:none}.hero2 .go{left:var(--x);right:var(--x);bottom:28px;justify-content:center}
   .hero2::after{content:"";position:absolute;inset:auto 0 0;height:300px;z-index:2;background:linear-gradient(transparent,#0f1218 34%)}
-  .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}.pick button{min-height:52px;padding-top:12px;font-size:16px}.pick .hold{position:absolute;right:max(4.5vw,18px);top:0}
   .servicepage .fig{width:min(74vw,400px)}
   .lead-art{aspect-ratio:4/3}
   .sheet{grid-template-columns:minmax(0,1fr)}
   .scroll img{width:900px;max-width:none}
 }
-@media(max-width:560px){.home{font-size:19px;gap:11px}.home svg,.home img{height:25px}.foot .in{grid-template-columns:1fr 1fr}.foot .in>div{grid-column:1/-1}.gallery{columns:1}}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tiles{grid-template-columns:minmax(0,1fr)}.pills{gap:8px}.pills button{padding-inline:16px}.home{font-size:19px;gap:11px}.home svg,.home img{height:25px}.foot .in{grid-template-columns:1fr 1fr}.foot .in>div{grid-column:1/-1}.gallery{columns:1}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}@view-transition{navigation:none}}

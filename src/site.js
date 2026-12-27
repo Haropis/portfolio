@@ -59,9 +59,8 @@ async function type(word, line, text, after) {
 const swap = (el, text) => { if (el.textContent === text) return; el.textContent = text; if (!still.matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); };
 
 const makeStage = el => {
-  const toy = makeToy($('[data-toy]', el)), buttons = $$('[data-id]', el), word = $('[data-word]', el), line = $('[data-line]', el);
-  return { toy, buttons, show(b) {
-    buttons.forEach(o => o.setAttribute('aria-pressed', o === b));
+  const toy = makeToy($('[data-toy]', el)), word = $('[data-word]', el), line = $('[data-line]', el);
+  return { show(b) {
     swap(word, b.dataset.name); swap(line, b.dataset.text);
     toy.pose(b.dataset.pose);
   } };
@@ -81,22 +80,37 @@ for (const el of $$('[data-hero]')) {
   if (me && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', e => { if (!still.matches) me.style.translate = `${(.5 - e.clientX / innerWidth) * 18}px ${(.5 - e.clientY / innerHeight) * 8}px`; });
 }
 
-/* Work filter */
+/* Project filter: the pills over a grid of cards */
 
-const workPage = $('.workpage'), workStage = workPage && makeStage($('[data-work]'));
-function filter(id) {
-  if (!workPage) return;
-  const b = workStage.buttons.find(o => o.dataset.id === id) || workStage.buttons[0], known = b.dataset.id;
-  workStage.show(b);
-  let count = 0;
-  $$('[data-d]', workPage).forEach(a => { a.hidden = known && !a.dataset.d.split(' ').includes(known); if (!a.hidden) count++; });
-  $('[data-count]', workPage).textContent = count === 1 ? '1 project' : `${count} projects`;
+const makeGrid = el => {
+  const pills = $$('[data-id]', el), cards = $$('[data-d]', el), most = +el.dataset.most || Infinity;
+  return { pills, show(id) {
+    const known = pills.some(b => b.dataset.id === id) ? id : '', before = new Map(cards.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]));
+    pills.forEach(b => b.setAttribute('aria-pressed', b.dataset.id === known));
+    const match = cards.filter(c => !known || c.dataset.d.split(' ').includes(known));
+    cards.forEach(c => { c.hidden = match.indexOf(c) < 0 || match.indexOf(c) >= most; });
+    $('[data-count]', el).textContent = match.length > most ? `${most} of ${match.length} projects` : match.length === 1 ? '1 project' : `${match.length} projects`;
+    // Cards that stay slide to their new place. New ones fade in.
+    if (!still.matches && before.size) for (const c of cards) if (!c.hidden) {
+      const a = before.get(c), b = c.getBoundingClientRect();
+      if (!a) c.animate([{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'ease-out' });
+      else if (a.x !== b.x || a.y !== b.y) c.animate([{ transform: `translate(${a.x - b.x}px,${a.y - b.y}px)` }, { transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    return pills.find(b => b.dataset.id === known);
+  } };
+};
+const workPage = $('.workpage'), single = !!$('[data-page]');
+const workStage = workPage && makeStage(workPage), workGrid = workPage && makeGrid($('[data-grid]', workPage));
+const filter = id => { if (workPage) workStage.show(workGrid.show(id)); };
+for (const el of $$('[data-grid]')) {
+  const here = workPage?.contains(el), g = here ? workGrid : makeGrid(el);
+  g.pills.forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.id;
+    if (!here) return g.show(id);
+    filter(id);
+    history.replaceState(null, '', single ? '#work' + (id && '-' + id) : id ? '#' + id : location.pathname);
+  }));
 }
-const single = !!$('[data-page]');
-workStage?.buttons.forEach(b => b.addEventListener('click', () => {
-  const id = b.dataset.id; filter(id);
-  history.replaceState(null, '', single ? '#work' + (id && '-' + id) : id ? '#' + id : location.pathname);
-}));
 
 /* One-page preview: show the page named in the address */
 

@@ -57,9 +57,15 @@ const cover = p => {
 
 const menu = [['work/', 'Work'], ['services/', 'Services'], ['about/', 'About']];
 const names = p => p.disciplines.map(d => disc[d].name).join(', ');
-const tile = p => `<a class="tile" href="${to(`work/${p.slug}/`)}" data-d="${p.disciplines.join(' ')}">
-  <span class="frame" style="background:${p.color}">${cover(p)}</span>
-  <span class="cap"><b>${esc(p.title)}</b><i>${esc(names(p))}</i></span><span class="sum">${esc(p.summary)}</span></a>`;
+const tile = (p, off) => `<a class="tile" href="${to(`work/${p.slug}/`)}" data-d="${p.disciplines.join(' ')}"${off === true ? ' hidden' : ''}>
+  <span class="frame" style="background:${p.color}">${off === true ? cover(p).replaceAll('<img ', '<img loading="lazy" ') : cover(p)}</span>
+  <b>${esc(p.title)}</b><span class="sum">${esc(p.summary)}</span><i>${esc(names(p))}</i></a>`;
+// Filter pills over a grid of equal cards. Disciplines without a visible project are left out. `most` caps how many cards show at once.
+const pill = (d, list) => `<button type="button" data-id="${d.id}" data-pose="${d.picture}" data-name="${esc(d.name)}" data-text="${esc(d.text)}" aria-pressed="${!d.id}">${esc(d.id ? d.name : 'All')} <i>${d.id ? list.filter(p => p.disciplines.includes(d.id)).length : list.length}</i></button>`;
+const every = () => ({ id: '', name: 'All work', picture: site.disciplines[0].picture, text: homeText.workText || '' });
+const grid = (list, most = 0) => `<div data-grid data-most="${most || ''}"><div class="pills" role="group" aria-label="Filter projects by discipline">${[every(), ...site.disciplines.filter(d => list.some(p => p.disciplines.includes(d.id)))].map(d => pill(d, list)).join('')}</div>
+  <p class="unseen" role="status" data-count></p>
+  <div class="tiles">${list.map((p, i) => tile(p, !!most && i >= most)).join('')}</div></div>`;
 const startButton = (need = '') => `<a class="btn" href="${to('contact/')}" data-start="${need}">${esc(homeText.askButton)} ${arrow}</a>`;
 const contactBand = (need = '') => `<section class="band ask"><div class="in"><h2>${esc(homeText.askHeading)}</h2>
   <p>${esc(homeText.askText)}</p>
@@ -80,7 +86,6 @@ const foot = () => `<footer class="band foot"><div class="in"><div>${emblem('big
 /* Pages */
 
 const portrait = (extra = '') => aboutText.portrait ? `<img src="${img(aboutText.portrait)}" alt="${esc(aboutText.portraitAlt)}" ${extra}>` : '';
-const pick = (d, i, on) => `<button type="button" data-id="${d.id}" data-pose="${d.picture}" data-makes="${esc(d.makes)}" data-name="${esc(d.name)}" data-text="${esc(d.text)}" aria-pressed="${on}">${esc(d.name)}</button>`;
 const home = () => `<section class="hero2 field" data-hero>
   <a class="home" href="${to('')}">${logo()}</a>
   ${homeText.heroCentre ? `<p class="centre">${esc(homeText.heroCentre)}</p>` : ''}
@@ -95,7 +100,7 @@ const home = () => `<section class="hero2 field" data-hero>
   <a class="btn go" href="${to('work/')}">${esc(homeText.button)} ${arrow}</a>
 </section>
 <section class="band"><div class="in"><div class="lead"><h2>${esc(homeText.workHeading)}</h2><a class="more" href="${to('work/')}">All projects ${arrow}</a></div>
-  <div class="tiles mixed">${projects.filter(p => p.featured).map(tile).join('')}</div></div></section>
+  ${grid([...projects].sort((a, b) => !!b.featured - !!a.featured), 9)}</div></section>
 <section class="does"><h2 class="band">${esc(homeText.servicesHeading)}</h2>${rows()}</section>
 <section class="band who"><div class="in">${portrait('loading="lazy"')}
   <div><h2>${esc(homeText.introHeading)}</h2>${paras(homeText.introText)}<p class="acts"><a class="btn" href="${to('about/')}">More about me ${arrow}</a></p></div></div></section>
@@ -108,22 +113,19 @@ const method = () => `<section class="band"><div class="in">${steps(servicesText
 const services = () => `${head('services/')}<section class="band intro field"><div class="in"><h1>${esc(servicesText.heading)}</h1><p class="big">${esc(servicesText.intro)}</p></div></section>
 <section class="does">${rows()}</section>${method()}${contactBand()}${foot()}`;
 
-const service = (d, i) => { const next = site.disciplines[(i + 1) % site.disciplines.length], seen = projects.filter(p => p.disciplines.includes(d.id)).slice(0, 4);
+const service = (d, i) => { const next = site.disciplines[(i + 1) % site.disciplines.length], seen = projects.filter(p => p.disciplines.includes(d.id)).slice(0, 3);
   return `${head('services/')}<section class="band servicepage field"><div class="in"><div><p class="kind"><a href="${to('services/')}">Services</a> <span aria-hidden="true">/</span> ${esc(d.name)}</p><h1>${esc(d.heading || d.name)}</h1><p class="big">${esc(d.about || d.text)}</p>
   <p class="acts">${startButton(d.id)}${seen.length ? `<a class="more" href="${to('work/', d.id)}">See the work</a>` : ''}</p></div><div class="stage">${figure(d.picture)}</div></div></section>
 <section class="band"><div class="in pair"><div><h2>${esc(servicesText.getHeading)}</h2><ul class="points">${d.services.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
   ${d.fit.length ? `<div><h2>${esc(servicesText.fitHeading)}</h2><ul class="points">${d.fit.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}</div></section>
-${seen.length ? `<section class="band"><div class="in"><div class="lead"><h2>${esc(servicesText.workHeading)}</h2><a class="more" href="${to('work/', d.id)}">All ${esc(d.name.replace(/^[A-Z][a-z]/, m => m.toLowerCase()))} work ${arrow}</a></div><div class="tiles">${seen.map(tile).join('')}</div></div></section>` : ''}
+${seen.length ? `<section class="band"><div class="in"><div class="lead"><h2>${esc(servicesText.workHeading)}</h2><a class="more" href="${to('work/', d.id)}">All ${esc(d.name.replace(/^[A-Z][a-z]/, m => m.toLowerCase()))} work ${arrow}</a></div><div class="tiles">${seen.map(p => tile(p)).join('')}</div></div></section>` : ''}
 ${method()}<a class="band next field" href="${to(`services/${next.id}/`)}"><span class="in"><i>Next service</i><b>${esc(next.name)}</b>${arrow}</span></a>${contactBand(d.id)}${foot()}`; };
 
-const work = () => { const used = site.disciplines.filter(d => projects.some(p => p.disciplines.includes(d.id)));
-  const every = { id: '', name: 'All work', picture: site.disciplines[0].picture, makes: '', text: homeText.workText || '' };
-  return `${head('work/')}<div class="workpage"><section class="band hero short field" data-work><div class="in">
-  <div class="say"><h1 data-word>${every.name}</h1><p class="line" data-line>${esc(every.text)}</p></div>
-  <div class="stage">${toy(every.picture, 'w')}</div>
-  <div class="pick" role="group" aria-label="Filter by discipline">${[every, ...used].map((d, i) => pick(d, i, !i)).join('')}</div></div></section>
-<section class="band"><div class="in"><p class="count" role="status" data-count></p>
-  <div class="tiles" data-list>${projects.map(tile).join('')}</div></div></section></div>${contactBand()}${foot()}`; };
+const work = () => { const all = every();
+  return `${head('work/')}<div class="workpage"><section class="band hero short field"><div class="in">
+  <div class="say"><h1 data-word>${all.name}</h1><p class="line" data-line>${esc(all.text)}</p></div>
+  <div class="stage">${toy(all.picture, 'w')}</div></div></section>
+<section class="band"><div class="in">${grid(projects)}</div></section></div>${contactBand()}${foot()}`; };
 
 const about = () => `${head('about/')}<section class="band aboutpage field"><div class="in"><div><h1>${esc(aboutText.heading)}</h1><p class="big">${esc(aboutText.intro)}</p>${web(site.resume) || site.resume?.startsWith('/images/') ? `<p class="acts"><a class="btn" href="${web(site.resume) ? esc(site.resume) : img(site.resume)}">Download my resume ${arrow}</a></p>` : ''}</div>
   ${portrait()}</div></section>
