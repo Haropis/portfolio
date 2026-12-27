@@ -13,7 +13,7 @@ const hex = (c, fallback) => /^#[0-9a-f]{6}$/i.test(c || '') ? c : fallback;
 const web = u => /^https?:\/\//i.test(u || '') ? u : '';
 const [site, homeText, aboutText, contactText, servicesText] = ['settings', 'home', 'about', 'contact', 'services'].map(f => json(`content/${f}.json`));
 site.accent = hex(site.accent, '#121316');
-site.highlight = hex(site.highlight, '#d3a13f');
+site.highlight = hex(site.highlight, '#6ea8ff');
 site.socials = (site.socials || []).filter(s => s.label && web(s.url));
 site.disciplines = json('content/disciplines.json').items.filter(d => d.id && d.name)
   .map(d => ({ ...d, id: d.id.toLowerCase().replace(/[^a-z0-9]+/g, '-'), picture: poses[d.picture] ? d.picture : 'brand', services: d.services || [], fit: d.fit || [] }));
@@ -214,7 +214,7 @@ write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32
 
 if (single) {
   const body = pages.map(([path, title, fn], i) => `<main data-page="${path.replace(/^work\/(?=.)/, '').replace(/\/$/, '') || 'home'}" data-title="${esc(title)}"${i ? ' hidden' : ''}>${fn()}</main>`).join('\n');
-  write('index.html', doc('', site.name, body, site.description, '<meta name="claude:search" content="Portfolio website draft for a designer. Visitors pick a discipline and watch one illustration melt into the next, then browse projects, case studies, an about page and a contact brief builder. Near-black grounds, gold highlights, detailed product illustrations, a typed headline and strong grotesque lettering.">\n').replace('<a class="skip" href="#main">Skip to content</a>\n', ''));
+  write('index.html', doc('', site.name, body, site.description, '<meta name="claude:search" content="Portfolio website draft for a designer. Visitors pick a discipline and watch one illustration melt into the next, then browse projects, case studies, an about page and a contact brief builder. Near-black grounds, light blue highlights, detailed product illustrations, a typed headline and strong grotesque lettering.">\n').replace('<a class="skip" href="#main">Skip to content</a>\n', ''));
 } else {
   for (const [path, title, fn, desc] of pages) { root = '../'.repeat(path.split('/').length - 1) || './'; write(path + 'index.html', doc(path, title, `<main id="main">${fn()}</main>`, desc)); }
   root = site.url ? new URL(base).pathname : '/';
