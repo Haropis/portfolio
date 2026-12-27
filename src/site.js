@@ -45,7 +45,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 let typing = 0;
 // Rub out the old words, type the new ones, then show the line below at once.
 async function type(word, line, text, after) {
-  const mine = ++typing, box = word.parentElement;
+  const mine = ++typing, box = word.closest('.niche');
   line.classList.add('off'); box.classList.add('busy');
   if (!still.matches) {
     while (word.textContent && !text.startsWith(word.textContent)) { word.textContent = word.textContent.slice(0, -1); await wait(26); if (mine !== typing) return; }
@@ -58,24 +58,27 @@ async function type(word, line, text, after) {
 }
 const swap = (el, text) => { if (el.textContent === text) return; el.textContent = text; if (!still.matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); };
 
-const makeStage = (el, typed) => {
+const makeStage = el => {
   const toy = makeToy($('[data-toy]', el)), buttons = $$('[data-id]', el), word = $('[data-word]', el), line = $('[data-line]', el);
   return { toy, buttons, show(b) {
     buttons.forEach(o => o.setAttribute('aria-pressed', o === b));
-    if (typed) type(word, line, b.dataset.makes, b.dataset.text); else { swap(word, b.dataset.name); swap(line, b.dataset.text); }
+    swap(word, b.dataset.name); swap(line, b.dataset.text);
     toy.pose(b.dataset.pose);
   } };
 };
 
+// Home page: type what gets made, one discipline after another, and light up its name below.
 for (const el of $$('[data-hero]')) {
-  const { toy, buttons, show } = makeStage(el, true), hold = $('[data-hold]', el);
-  let n = 0, playing = !still.matches, last = performance.now();
-  const go = i => { n = i; last = performance.now(); show(buttons[i]); };
-  const set = p => { playing = p; el.classList.toggle('playing', p); hold.setAttribute('aria-label', p ? 'Pause the animation' : 'Play the animation'); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
-  buttons.forEach((b, i) => b.addEventListener('click', () => { set(false); go(i); }));
-  hold.addEventListener('click', () => { set(!playing); if (playing) go((n + 1) % buttons.length); });
-  set(playing);
-  setInterval(() => { if (playing && toy.seen && !document.hidden && performance.now() - last > 5400) go((n + 1) % buttons.length); }, 200);
+  const names = $$('[data-makes]', el), word = $('[data-word]', el), line = $('[data-line]', el), hold = $('[data-hold]', el), me = $('.me', el);
+  let n = 0, playing = !still.matches, last = performance.now(), seen = true;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(el);
+  const go = i => { n = i; last = performance.now(); names.forEach((a, k) => a.classList.toggle('on', k === i)); type(word, line, names[i].dataset.makes, names[i].dataset.text); };
+  const set = p => { playing = p; hold.setAttribute('aria-label', p ? 'Pause the typing' : 'Play the typing'); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
+  hold.addEventListener('click', () => { set(!playing); if (playing) go((n + 1) % names.length); });
+  names[0].classList.add('on'); set(playing);
+  setInterval(() => { if (playing && seen && !document.hidden && performance.now() - last > 5400) go((n + 1) % names.length); }, 200);
+  // The portrait drifts a little against the words, which stay put.
+  if (me && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', e => { if (!still.matches) me.style.translate = `${(.5 - e.clientX / innerWidth) * 18}px ${(.5 - e.clientY / innerHeight) * 8}px`; });
 }
 
 /* Work filter */

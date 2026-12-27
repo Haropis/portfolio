@@ -216,7 +216,16 @@ singletons:
     icon: home
     file: content/home.json
     fields:
-      - { name: verb, label: Word after the name in the headline, widget: string, hint: 'For example "makes", as in Haropis makes brands.' }
+      - { name: heroTop, label: Big word behind the portrait, widget: string, hint: Up to 8 letters fits best. }
+      - { name: heroBottom, label: Big word in front of the portrait, widget: string, hint: Up to 8 letters fits best. }
+      - { name: heroImage, label: Portrait, widget: image, required: false, hint: 'A PNG or WebP cut out from its background, head and shoulders, at least 1200 pixels wide.' }
+      - { name: heroAlt, label: Describe the portrait, widget: string, required: false }
+      - { name: hello, label: Greeting, widget: string }
+      - { name: verb, label: Words before the typed part, widget: string, hint: 'For example "I make", as in I make brands.' }
+      - { name: heroCentre, label: Line at the top centre, widget: string, required: false }
+      - { name: heroRight, label: Line on the right, widget: string, required: false }
+      - { name: factBig, label: Large fact, widget: string, required: false, hint: 'For example 2019.' }
+      - { name: factSmall, label: Words above the large fact, widget: string, required: false }
       - { name: button, label: Headline button, widget: string }
       - { name: workHeading, label: Work heading, widget: string }
       - { name: workText, label: Work page introduction, widget: string, required: false }

@@ -81,14 +81,19 @@ const foot = () => `<footer class="band foot"><div class="in"><div>${emblem('big
 
 const portrait = (extra = '') => aboutText.portrait ? `<img src="${img(aboutText.portrait)}" alt="${esc(aboutText.portraitAlt)}" ${extra}>` : '';
 const pick = (d, i, on) => `<button type="button" data-id="${d.id}" data-pose="${d.picture}" data-makes="${esc(d.makes)}" data-name="${esc(d.name)}" data-text="${esc(d.text)}" aria-pressed="${on}">${esc(d.name)}</button>`;
-const home = () => `${head('')}
-<section class="band hero field" data-hero><div class="in">
-  <div class="say"><h1><span class="unseen">${esc(site.name)} ${esc(homeText.verb)} ${site.disciplines.map(d => esc(d.makes)).join(', ')}</span><span aria-hidden="true">${esc(site.name)} ${esc(homeText.verb)}</span><span class="niche" aria-hidden="true"><b data-word>${esc(site.disciplines[0].makes)}</b><i class="dot"></i></span></h1>
-    <p class="line" data-line>${esc(site.disciplines[0].text)}</p>
-    <p class="acts"><a class="btn" href="${to('work/')}">${esc(homeText.button)} ${arrow}</a><a class="more" href="${to('services/')}">What I do</a></p></div>
-  <div class="stage">${toy(site.disciplines[0].picture, 'h')}</div>
-  <div class="pick" role="group" aria-label="Choose a discipline">${site.disciplines.map((d, i) => pick(d, i, !i)).join('')}<button type="button" class="hold" data-hold aria-label="Pause the animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2.5v14H7zM14.5 5H17v14h-2.5z"/></svg></button></div>
-</div></section>
+const home = () => `<section class="hero2 field" data-hero>
+  <a class="home" href="${to('')}">${logo()}</a>
+  ${homeText.heroCentre ? `<p class="centre">${esc(homeText.heroCentre)}</p>` : ''}
+  <nav class="side" aria-label="Main">${links('')}</nav>
+  <details class="menu"><summary aria-label="Menu"><i></i></summary><div>${links('')}</div></details>
+  <h1><span class="unseen">${esc(site.name)}, ${esc(homeText.heroTop)} ${esc(homeText.heroBottom)}</span><span class="top-word" aria-hidden="true">${esc(homeText.heroTop)}</span><span class="low-word" aria-hidden="true">${esc(homeText.heroBottom)}</span></h1>
+  ${homeText.heroImage ? `<img class="me" src="${img(homeText.heroImage)}" alt="${esc(homeText.heroAlt)}" fetchpriority="high">` : ''}
+  <div class="say"><p>${esc(homeText.hello)}</p><p class="niche"><span class="unseen">${esc(homeText.verb)} ${site.disciplines.map(d => esc(d.makes)).join(', ')}</span><span aria-hidden="true">${esc(homeText.verb)} <b data-word>${esc(site.disciplines[0].makes)}</b><i class="dot"></i></span></p><p class="line" data-line aria-hidden="true">${esc(site.disciplines[0].text)}</p></div>
+  <p class="right">${esc(homeText.heroRight)}</p>
+  ${homeText.factBig ? `<p class="fact"><span>${esc(homeText.factSmall)}</span> <b>${esc(homeText.factBig)}</b></p>` : ''}
+  <ul class="kinds">${site.disciplines.map(d => `<li><a href="${to(`services/${d.id}/`)}" data-makes="${esc(d.makes)}" data-text="${esc(d.text)}">${esc(d.name)}</a></li>`).join('')}<li><button type="button" class="hold" data-hold aria-label="Pause the typing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2.5v14H7zM14.5 5H17v14h-2.5z"/></svg></button></li></ul>
+  <a class="btn go" href="${to('work/')}">${esc(homeText.button)} ${arrow}</a>
+</section>
 <section class="band"><div class="in"><div class="lead"><h2>${esc(homeText.workHeading)}</h2><a class="more" href="${to('work/')}">All projects ${arrow}</a></div>
   <div class="tiles mixed">${projects.filter(p => p.featured).map(tile).join('')}</div></div></section>
 <section class="does"><h2 class="band">${esc(homeText.servicesHeading)}</h2>${rows()}</section>
