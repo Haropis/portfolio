@@ -206,8 +206,8 @@ singletons:
         fields:
           - { name: label, label: Name, widget: string }
           - { name: url, label: Address, widget: string, type: url }
-      - { name: accent, label: Dark background, widget: color, hint: 'Behind the top of every page. Keep it near black so the words stay easy to read.' }
-      - { name: highlight, label: Highlight colour, widget: color, hint: 'The jagged line, the typing dot and buttons under the pointer.' }
+      - { name: accent, label: Page background, widget: color, hint: 'Keep it very light so the words stay easy to read.' }
+      - { name: highlight, label: Highlight colour, widget: color, hint: 'The hero, the icons, buttons and the blue words in headings.' }
       - { name: url, label: Website address, widget: string, type: url }
       - { name: description, label: Description for search engines, widget: text, required: false }
       - { name: shareImage, label: Image shown when the site is shared, widget: image, required: false, hint: 1200 by 630 pixels works best. }
@@ -222,12 +222,12 @@ singletons:
       - { name: heroAlt, label: Describe the portrait, widget: string, required: false }
       - { name: hello, label: Greeting, widget: string }
       - { name: verb, label: Words before the typed part, widget: string, hint: 'For example "I make", as in I make brands.' }
-      - { name: heroCentre, label: Line at the top centre, widget: string, required: false }
+      - { name: heroCentre, label: Second line on the right, widget: string, required: false }
       - { name: heroRight, label: Line on the right, widget: string, required: false }
       - { name: factBig, label: Large fact, widget: string, required: false, hint: 'For example 2019.' }
       - { name: factSmall, label: Words above the large fact, widget: string, required: false }
       - { name: button, label: Headline button, widget: string }
-      - { name: workHeading, label: Work heading, widget: string }
+      - { name: workHeading, label: Work heading, widget: string, hint: 'In any heading, put *asterisks* round the words to set in blue.' }
       - { name: workText, label: Work page introduction, widget: string, required: false }
       - { name: servicesHeading, label: Disciplines heading, widget: string }
       - { name: introHeading, label: Introduction heading, widget: string }

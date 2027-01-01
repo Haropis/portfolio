@@ -1,83 +1,78 @@
-import { LOGO_AT, poses, path } from './shapes.js';
+import { icon } from './icons.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.classList.add('js');
 
-/* The illustration: every shape flows to its next outline and colour */
+/* Icons draw themselves when they come into view, then move. Pointing at one plays its movement again. */
 
-const ease = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2, mix = (a, b, k) => a + (b - a) * k;
-const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const size = pts => { const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)); };
-const state = name => poses[name].map((q, i) => ({ o: q.o, points: q.points, big: size(q.points) > 9000 || (i >= LOGO_AT && i < LOGO_AT + 4), fill: [q.fill[0], q.fill[1] || q.fill[0]].map(rgb) }));
-const TIME = 1100, LAG = 3;
+const play = el => { el.classList.remove('go'); void el.getBoundingClientRect(); el.classList.add('go'); };
+const draw = new IntersectionObserver(list => list.forEach(e => { if (!e.isIntersecting) return; draw.unobserve(e.target); e.target.classList.add('seen'); setTimeout(play, 1300, e.target); }), { threshold: .35 });
+const watch = el => { draw.observe(el); (el.closest('a') || el).addEventListener('pointerenter', () => { if (el.classList.contains('seen')) play(el); }); };
+$$('.icon:not(.small)').forEach(watch); $$('.icon.small').forEach(el => el.classList.add('seen'));
 
-function makeToy(svg) {
-  const els = $$('polygon', svg), stops = els.map(e => [...$(e.getAttribute('fill').slice(4, -1), svg).children]);
-  let at = state(svg.dataset.pose), raf = 0, seen = false;
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(svg);
-  return {
-    get seen() { return seen; },
-    pose(name) {
-      const from = at, to = state(name), start = performance.now();
-      cancelAnimationFrame(raf);
-      const step = now => {
-        let busy = false;
-        at = to.map((b, i) => {
-          const a = from[i], t = still.matches ? 1 : Math.max(0, Math.min(1, (now - start - i * LAG) / TIME)), k = ease(t);
-          if (t < 1) busy = true;
-          if (!a.o && !b.o) return b;
-          // Objects and the logo stay solid. Small details fade while they travel, so the middle stays clean.
-          const q = t === 1 ? b : { big: b.big, o: mix(a.o, b.o, k) * (a.big || b.big ? 1 : 1 - .96 * Math.sin(Math.PI * k)), points: a.points.map((p, n) => [mix(p[0], b.points[n][0], k), mix(p[1], b.points[n][1], k)]), fill: a.fill.map((c, n) => c.map((v, m) => mix(v, b.fill[n][m], k))) };
-          els[i].setAttribute('points', path(q)); els[i].setAttribute('opacity', q.o);
-          q.fill.forEach((c, n) => stops[i][n].setAttribute('stop-color', `rgb(${c.map(Math.round).join()})`));
-          return q;
-        });
-        if (busy) raf = requestAnimationFrame(step);
-      };
-      step(start);
-    },
-  };
+/* Blocks rise into place as the page scrolls. Anything already on screen stays put. */
+
+if (!still.matches) {
+  const rise = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { rise.unobserve(e.target); e.target.classList.add('up'); } }), { rootMargin: '0px 0px -8%' });
+  for (const el of $$('.lead,.pills,.tile,.svc li,.who .in>*,.ask .in,.steps li,.points li,.cols>*,.shot,.sheet img,.gallery figure,.next .in')) {
+    if (el.offsetParent && el.getBoundingClientRect().top < innerHeight * .9) continue;
+    el.style.setProperty('--n', [...el.parentElement.children].indexOf(el) % 3); el.classList.add('rise'); rise.observe(el);
+  }
 }
 
 /* Words */
 
-const wait = ms => new Promise(r => setTimeout(r, ms));
-let typing = 0;
-// Rub out the old words, type the new ones, then show the line below at once.
-async function type(word, line, text, after) {
-  const mine = ++typing, box = word.closest('.niche');
-  line.classList.add('off'); box.classList.add('busy');
-  if (!still.matches) {
-    while (word.textContent && !text.startsWith(word.textContent)) { word.textContent = word.textContent.slice(0, -1); await wait(26); if (mine !== typing) return; }
-    await wait(120);
-    while (mine === typing && word.textContent !== text) { word.textContent = text.slice(0, word.textContent.length + 1); await wait(62); }
-    if (mine !== typing) return;
-  }
-  word.textContent = text; line.textContent = after;
-  line.classList.remove('off'); box.classList.remove('busy');
+const SOFT = 'cubic-bezier(.2,.8,.2,1)';
+// The old word rolls up and out, the new one rolls in, and the frame around them resizes to fit.
+function roll(chip, line, text, after) {
+  const word = $('[data-word]', chip), from = chip.offsetWidth;
+  if (still.matches) { word.textContent = text; line.textContent = after; return; }
+  const old = word.cloneNode(true); old.removeAttribute('data-word'); old.className = 'old'; word.after(old);
+  word.textContent = text;
+  const to = chip.offsetWidth;
+  old.animate([{ transform: 'none' }, { transform: 'translateY(-115%)' }], { duration: 480, easing: SOFT, fill: 'forwards' }).finished.then(() => old.remove());
+  word.animate([{ transform: 'translateY(115%)' }, { transform: 'none' }], { duration: 480, easing: SOFT });
+  chip.animate([{ width: from + 'px' }, { width: to + 'px' }], { duration: 480, easing: SOFT });
+  line.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140 }).finished.then(() => { line.textContent = after; line.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: SOFT }); });
 }
 const swap = (el, text) => { if (el.textContent === text) return; el.textContent = text; if (!still.matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); };
 
+// The work page: the icon at the top is redrawn for the discipline that was picked.
 const makeStage = el => {
-  const toy = makeToy($('[data-toy]', el)), word = $('[data-word]', el), line = $('[data-line]', el);
+  const stage = $('[data-stage]', el), word = $('[data-word]', el), line = $('[data-line]', el);
+  let now = '';
   return { show(b) {
     swap(word, b.dataset.name); swap(line, b.dataset.text);
-    toy.pose(b.dataset.pose);
+    if (now === b.dataset.id) return;
+    now = b.dataset.id; stage.innerHTML = icon(b.dataset.pose); watch(stage.firstElementChild);
   } };
 };
 
-// Home page: type what gets made, one discipline after another, and light up its name below.
+// Home page: what gets made, one discipline after another.
 for (const el of $$('[data-hero]')) {
-  const names = $$('[data-makes]', el), word = $('[data-word]', el), line = $('[data-line]', el), hold = $('[data-hold]', el), me = $('.me', el);
-  let n = 0, playing = !still.matches, last = performance.now(), seen = true;
+  const list = JSON.parse($('[data-makes]', el).textContent), chip = $('[data-chip]', el), line = $('[data-line]', el), me = $('.me', el), strip = $('.strip', el.parentElement), hold = $('[data-hold]', strip);
+  let n = 0, playing = !still.matches, last = performance.now() + 1500, seen = true;
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(el);
-  const go = i => { n = i; last = performance.now(); names.forEach((a, k) => a.classList.toggle('on', k === i)); type(word, line, names[i].dataset.makes, names[i].dataset.text); };
-  const set = p => { playing = p; hold.setAttribute('aria-label', p ? 'Pause the typing' : 'Play the typing'); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
-  hold.addEventListener('click', () => { set(!playing); if (playing) go((n + 1) % names.length); });
-  names[0].classList.add('on'); set(playing);
-  setInterval(() => { if (playing && seen && !document.hidden && performance.now() - last > 5400) go((n + 1) % names.length); }, 200);
+  const go = () => { n = (n + 1) % list.length; last = performance.now(); roll(chip, line, ...list[n]); };
+  const set = p => { playing = p; strip.classList.toggle('off', !p); hold.setAttribute('aria-label', p ? 'Pause the moving text' : 'Play the moving text'); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
+  hold.addEventListener('click', () => { set(!playing); if (playing) go(); });
+  set(playing);
+  setInterval(() => { if (playing && seen && !document.hidden && performance.now() - last > 3600) go(); }, 200);
   // The portrait drifts a little against the words, which stay put.
-  if (me && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', e => { if (!still.matches) me.style.translate = `${(.5 - e.clientX / innerWidth) * 18}px ${(.5 - e.clientY / innerHeight) * 8}px`; });
+  if (me && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', e => { if (!still.matches) me.style.translate = `${(.5 - e.clientX / innerWidth) * 22}px ${(.5 - e.clientY / innerHeight) * 10}px`; });
+}
+
+/* The fan of recent pieces */
+
+for (const el of $$('[data-deck]')) {
+  const cards = $$('li', el); let top = 0;
+  const step = by => { const n = cards.length, was = cards[top]; top = (top + by + n) % n;
+    cards.forEach((c, k) => { const i = (k - top + n) % n; c.style.setProperty('--i', i); c.inert = i > 0; });
+    const thrown = by > 0 ? was : cards[top];
+    if (!still.matches) thrown.animate([{ translate: '0 0' }, { translate: by > 0 ? '-62% -4%' : '-62% 0', offset: .45 }, { translate: '0 0' }], { duration: 650, easing: 'ease-in-out' });
+    $('[data-at]', el).textContent = `${top + 1} of ${n}`; };
+  $$('[data-step]', el).forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));
 }
 
 /* Project filter: the pills over a grid of cards */
