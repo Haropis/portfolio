@@ -1,4 +1,4 @@
-import { icon } from './icons.js';
+import { icon, scene } from './icons.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,10 +36,27 @@ const makeStage = el => {
   } };
 };
 
-// Home page: the portrait drifts a little against the words, which stay put.
+// Home page: the second line of the headline, the sentence and the illustration change together. Everything else stays put.
+const SOFT = 'cubic-bezier(.2,.8,.2,1)';
 for (const el of $$('[data-hero]')) {
-  const me = $('.me', el);
-  if (me && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', e => { if (!still.matches) me.style.translate = `${(.5 - e.clientX / innerWidth) * 16}px ${(.5 - e.clientY / innerHeight) * 8}px`; });
+  const list = JSON.parse(el.dataset.list), word = $('[data-word]', el), line = $('[data-line]', el), show = $('[data-show]', el), hold = $('[data-hold]', el);
+  let n = 0, playing = !still.matches, last = performance.now(), seen = true;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(el);
+  const put = () => { show.innerHTML = scene(list[n][2]); const s = show.firstElementChild; void s.getBoundingClientRect(); watch(s); };
+  const go = () => {
+    n = (n + 1) % list.length; last = performance.now();
+    const [makes, text] = list[n];
+    if (still.matches) { word.textContent = makes; line.textContent = text; put(); return; }
+    const old = word.cloneNode(true); old.removeAttribute('data-word'); old.className = 'old'; word.after(old); word.textContent = makes;
+    old.animate([{ transform: 'none' }, { transform: 'translateY(-110%)' }], { duration: 650, easing: SOFT, fill: 'forwards' }).finished.then(() => old.remove());
+    word.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 650, easing: SOFT });
+    line.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).finished.then(() => { line.textContent = text; line.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450 }); });
+    show.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(a => { put(); a.cancel(); });
+  };
+  const set = p => { playing = p; hold.setAttribute('aria-label', `${p ? 'Pause' : 'Play'} the changing text and pictures`); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
+  hold.addEventListener('click', () => { set(!playing); if (playing) go(); });
+  set(playing);
+  setInterval(() => { if (playing && seen && !document.hidden && performance.now() - last > 5600) go(); }, 200);
 }
 
 /* The fan of recent pieces */

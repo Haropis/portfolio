@@ -216,14 +216,9 @@ singletons:
     icon: home
     file: content/home.json
     fields:
-      - { name: heroTop, label: Big word behind the portrait, widget: string, hint: Up to 8 letters fits best. }
-      - { name: heroBottom, label: Big word in front of the portrait, widget: string, hint: Up to 8 letters fits best. }
-      - { name: heroImage, label: Portrait, widget: image, required: false, hint: 'A PNG or WebP cut out from its background, head and shoulders, at least 1200 pixels wide.' }
-      - { name: heroAlt, label: Describe the portrait, widget: string, required: false }
-      - { name: heroRole, label: What you do, widget: string, hint: Keep it under 40 letters. }
-      - { name: heroLine, label: Line under it, widget: string, required: false }
-      - { name: heroRight, label: Line on the right, widget: string, required: false }
+      - { name: heroStart, label: First line of the headline, widget: string, hint: 'The second line changes. Its words come from each discipline.' }
       - { name: button, label: Headline button, widget: string }
+      - { name: button2, label: Headline link, widget: string }
       - { name: workHeading, label: Work heading, widget: string, hint: 'In any heading, put *asterisks* round the words to set in blue.' }
       - { name: workText, label: Work page introduction, widget: string, required: false }
       - { name: servicesHeading, label: Disciplines heading, widget: string }

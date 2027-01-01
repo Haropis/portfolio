@@ -51,28 +51,18 @@ a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 .menu div{position:absolute;inset:100% 0 auto;z-index:5;display:grid;background:#fff;padding:4px max(4.5vw,18px) 32px;border-bottom:1px solid var(--line)}
 .menu .start{justify-self:stretch;justify-content:center;margin-top:10px;font-size:18px;min-height:54px}.menu a:not(.start){font-size:26px;font-weight:520;letter-spacing:-.02em;text-decoration:none;padding:15px 0;border-top:1px solid var(--line)}
 
-/* Home page. One word behind the portrait, one in front, on a single quiet blue. */
-.hero2{--w:min(16.1vw,30svh);--x:max(3.4vw,20px);--tall:clamp(540px,calc(100svh - var(--bar)),1080px);--me:calc(var(--tall)*.93);--navy:color-mix(in srgb,var(--hot) 9%,#071433);--low:color-mix(in srgb,var(--hot) 30%,#4c5e80);
-  position:relative;isolation:isolate;overflow:hidden;height:var(--tall);color:var(--navy);
-  background:linear-gradient(172deg,color-mix(in srgb,var(--hot) 12%,#dcdfe4),color-mix(in srgb,var(--hot) 22%,#b7bdc5) 44%,var(--low) 84%)}
-.hero2>*{position:absolute}
-.hero2 h1{inset:0;font-size:var(--w);font-weight:620;font-stretch:100%;line-height:.74;letter-spacing:-.065em;text-transform:uppercase;white-space:nowrap}
-.top-word,.low-word{position:absolute}
-.top-word{left:calc(var(--x) - .05em);top:calc(7% + .02em)}
-.low-word{right:calc(var(--x) - .01em);bottom:7%;z-index:3;color:#fff}
-.me{z-index:1;bottom:-10px;left:50%;height:var(--me);width:auto;max-width:none;margin-left:calc(var(--me)*-.57)}
-.role{left:var(--x);top:43%;z-index:4;max-width:23vw}
-.role p:first-child{font-size:clamp(20px,1.95vw,34px);font-weight:600;line-height:1.16;letter-spacing:-.025em;text-wrap:balance}
-.role p+p{margin-top:14px;font-size:clamp(15px,1.1vw,18px);line-height:1.5;max-width:17em}
-.hero2 .right{right:var(--x);top:43%;z-index:4;font-size:clamp(15px,1.1vw,18px);font-weight:560}
-.hero2 .go{left:var(--x);bottom:7%;z-index:4;display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-size:clamp(17px,1.3vw,21px);font-weight:580;text-decoration:none;background:linear-gradient(#fff,#fff) 0 100%/100% 1.5px no-repeat;transition:background-size .5s var(--out)}
-.hero2 .go:hover{background-size:0 1.5px}.hero2 .go .arrow{transform:rotate(-45deg)}.hero2 .go:hover .arrow{transform:none}
-@media(prefers-reduced-motion:no-preference){
-  .me{transition:translate .9s var(--out);animation:lift-in 1.2s var(--out) both}
-  .top-word{animation:slide-in 1.2s .1s var(--out) both}.low-word{animation:slide-back 1.2s .3s var(--out) both}
-  .role,.hero2 .right,.hero2 .go{animation:lift-in 1s .7s var(--out) both}
-}
-@keyframes lift-in{from{transform:translateY(26px);opacity:0}}@keyframes slide-in{from{transform:translateX(-6%);opacity:0}}@keyframes slide-back{from{transform:translateX(6%);opacity:0}}
+/* Home page. Two lines, a sentence and one illustration. Each has its own fixed space, so nothing moves when they change. */
+.opener{padding-block:0}
+.opener .in{position:relative;min-height:clamp(540px,calc(100svh - var(--bar)),900px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;padding-block:40px}
+.tell h1{font-size:clamp(44px,5.9vw,94px);line-height:1.08}
+.tell h1>span:not(.unseen){display:block;white-space:nowrap}
+.roll{position:relative;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em;color:var(--deep)}.roll b{display:block;font:inherit}.roll .old{position:absolute;inset:0 auto auto 0}
+.tell .big{min-height:3em;max-width:25em;margin-top:26px;color:var(--soft);text-wrap:balance}
+.tell .acts{margin-top:28px}
+.show{aspect-ratio:560/460}
+.hold{position:absolute;right:-10px;bottom:22px;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}.hold svg{width:20px;fill:currentColor}
+@media(prefers-reduced-motion:no-preference){.tell>*{animation:lift-in .9s var(--out) both}.tell>:nth-child(2){animation-delay:.12s}.tell>:nth-child(3){animation-delay:.24s}}
+@keyframes lift-in{from{transform:translateY(24px);opacity:0}}
 
 /* The work page's hero. Every row has a fixed size, so nothing moves when the discipline changes. */
 .hero{padding-block:0 32px}
@@ -95,17 +85,21 @@ a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 .icon .go-dot{fill:var(--deep);offset-path:path("M44 190C132 190 108 52 196 52");offset-distance:50%}
 .icon g{transform-box:fill-box;transform-origin:50% 50%}
 .icon .lift{transform:translateY(-8px)}.icon .fan{transform-origin:50% 100%}.icon .fan.a{transform:translate(-32px,4px) rotate(-11deg)}.icon .fan.b{transform:translate(32px,4px) rotate(11deg)}
+.scene{--sw:2.6}.scene .soft{stroke-width:calc(var(--sw)*.9);opacity:.5}.scene .fat{stroke-width:calc(var(--sw)*3.4)}.scene .mid{stroke-width:calc(var(--sw)*1.5)}.scene .mk2{stroke-width:calc(var(--sw)*3.6)}
+.icon .in{fill:currentColor}.icon .wh{fill:var(--card,#fff)}.icon .ti{fill:var(--tint)}.icon .wl{stroke:#fff}.icon .word{font:640 74px "Mona Sans",sans-serif;letter-spacing:-.05em;stroke:none}
+.icon .de{fill:var(--deep)}.icon .dl{stroke:var(--deep);stroke-width:var(--sw)}.icon .go-dot.far{offset-path:path("M84 232C236 232 232 76 476 76")}
+.icon .lift.low{transform:none}.icon .fan.a.wide{transform:translate(-104px,6px) rotate(-9deg)}.icon .fan.b.wide{transform:translate(104px,6px) rotate(9deg)}
 .icon .mk{stroke-width:calc(var(--sw)*7.2)}
 .icon.mid{--sw:4.4}
 @media(prefers-reduced-motion:no-preference){
   .js .icon .ln{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.js .icon.seen .ln{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1.2s var(--ease),opacity .01s}
-  .js .icon :is(.fi,.an,.gd,.cur,.go-dot){opacity:0}.js .icon.seen :is(.fi,.an,.cur,.go-dot){opacity:1;transition:opacity .5s .8s}.js .icon.seen .gd{opacity:.45;transition:opacity .5s}
+  .js .icon :is(.fi,.an,.gd,.cur,.go-dot,.in,.wh,.ti,.head){opacity:0}.js .icon.seen :is(.fi,.an,.cur,.go-dot,.in,.wh,.ti,.head){opacity:1;transition:opacity .5s .8s}.js .icon.seen .soft{opacity:.5}.js .icon.seen .gd{opacity:.45;transition:opacity .5s}
   .icon.go g,.icon.go .go-dot{animation:2.4s var(--ease) 3}
-  .icon.go .turn{animation-name:i-turn}.icon.go .lift{animation-name:i-lift}.icon.go .fan.a{animation-name:i-fan-a}.icon.go .fan.b{animation-name:i-fan-b}.icon.go .beat{animation-name:i-beat}
+  .icon.go .turn{animation-name:i-turn}.icon.go .head{animation-name:i-head}.icon.go .lift.low{animation-name:i-low}.icon.go .roll-bar.far{animation-name:i-far}.icon.go .lift{animation-name:i-lift}.icon.go .fan.a{animation-name:i-fan-a}.icon.go .fan.b{animation-name:i-fan-b}.icon.go .beat{animation-name:i-beat}
   .icon.go .ink{animation-name:i-ink}.icon.go .roll-bar{animation-name:i-roll}.icon.go .press{animation-name:i-press}.icon.go .point{animation-name:i-point}.icon.go .go-dot{animation-name:i-move}
 }
 .icon .ink{transform-origin:50% 0}
-@keyframes i-turn{to{transform:rotate(180deg)}}@keyframes i-lift{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-34px)}}
+@keyframes i-head{70%,100%{transform:translateX(330px)}}@keyframes i-low{50%{transform:translateY(-12px)}}@keyframes i-far{0%{transform:translateY(-232px)}60%,100%{transform:none}}@keyframes i-turn{to{transform:rotate(180deg)}}@keyframes i-lift{0%,100%{transform:translateY(-8px)}50%{transform:translateY(-34px)}}
 @keyframes i-fan-a{50%{transform:none}}@keyframes i-fan-b{50%{transform:none}}@keyframes i-beat{30%{transform:scale(1.22)}55%{transform:scale(.94)}}
 @keyframes i-ink{0%{transform:scaleY(0)}60%,100%{transform:none}}@keyframes i-roll{0%{transform:translateY(-82px)}60%,100%{transform:none}}
 @keyframes i-press{48%,64%{transform:none}56%{transform:scale(.9)}}@keyframes i-point{0%,100%{transform:translate(44px,34px)}45%,70%{transform:none}}@keyframes i-move{0%{offset-distance:0}70%,100%{offset-distance:100%}}
@@ -250,11 +244,8 @@ figcaption{margin-top:14px;color:var(--soft)}
   .who .in,.pair,.servicepage .in,.aboutpage .in,.contactpage .in,.cols,.split{grid-template-columns:minmax(0,1fr)}
   .steps{grid-auto-flow:row}
   :root{--bar:64px}.top nav{grid-template-columns:1fr auto}.links,nav>.start{display:none}.menu{display:block}
-  .hero2{--w:calc((100vw - 2*var(--x))/4.77);--tall:clamp(560px,calc(100svh - var(--bar)),840px);--me:calc(var(--tall) - 232px)}
-  .top-word{top:34px}.low-word{bottom:206px}.me{bottom:178px}
-  .hero2::after{content:"";position:absolute;inset:auto 0 0;height:240px;z-index:2;background:linear-gradient(transparent,var(--low) 62px)}
-  .role{top:auto;bottom:84px;right:var(--x);max-width:none;color:#fff}.role p+p{margin-top:6px;max-width:none}
-  .hero2 .right{display:none}.hero2 .go{bottom:22px}
+  .opener .in{grid-template-columns:minmax(0,1fr);align-content:center;min-height:calc(100svh - var(--bar));gap:26px;padding-block:30px 34px}
+  .tell h1{font-size:clamp(38px,11.6vw,80px)}.tell .big{margin-top:16px}.tell .acts{margin-top:20px}.show{width:min(100%,520px)}.hold{bottom:6px}
   .servicepage .stage{justify-items:center}.servicepage .icon{width:min(60vw,320px)}
   .lead-art{aspect-ratio:4/3}
   .sheet{grid-template-columns:minmax(0,1fr)}

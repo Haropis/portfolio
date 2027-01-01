@@ -2,7 +2,7 @@
 //   node build.mjs            the real site, one page per project
 //   node build.mjs --single   one self-contained page in preview/, for sharing drafts
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
-import { icon, icons } from './src/icons.js';
+import { icon, icons, scene } from './src/icons.js';
 
 const single = process.argv.includes('--single');
 const out = single ? 'preview' : 'dist';
@@ -86,13 +86,12 @@ const foot = () => `<footer class="band foot"><div class="in"><div>${emblem('big
 /* Pages */
 
 const portrait = (extra = '') => aboutText.portrait ? `<img src="${img(aboutText.portrait)}" alt="${esc(aboutText.portraitAlt)}" ${extra}>` : '';
-const home = () => `${head('home')}<section class="hero2" data-hero>
-  <h1><span class="unseen">${esc(site.name)}, ${esc(homeText.heroTop)} ${esc(homeText.heroBottom)}</span><span class="top-word" aria-hidden="true">${esc(homeText.heroTop)}</span><span class="low-word" aria-hidden="true">${esc(homeText.heroBottom)}</span></h1>
-  ${homeText.heroImage ? `<img class="me" src="${img(homeText.heroImage)}" alt="${esc(homeText.heroAlt)}" fetchpriority="high">` : ''}
-  <div class="role"><p>${esc(homeText.heroRole)}</p><p>${esc(homeText.heroLine)}</p></div>
-  <p class="right">${esc(homeText.heroRight)}</p>
-  <a class="go" href="${to('work/')}">${esc(homeText.button)} ${arrow}</a>
-</section>
+const home = () => `${head('home')}<section class="band opener" data-hero data-list="${esc(JSON.stringify(site.disciplines.map(d => [d.makes, d.text, d.picture])))}"><div class="in">
+  <div class="tell"><h1><span class="unseen">${esc(homeText.heroStart)} ${site.disciplines.map(d => esc(d.makes)).join(', ')}</span><span aria-hidden="true">${esc(homeText.heroStart)}</span><span class="roll" aria-hidden="true"><b data-word>${esc(site.disciplines[0].makes)}</b></span></h1>
+  <p class="big" data-line>${esc(site.disciplines[0].text)}</p>
+  <p class="acts"><a class="btn" href="${to('work/')}">${esc(homeText.button)} ${arrow}</a><a class="more" href="${to('services/')}">${esc(homeText.button2)}</a></p></div>
+  <div class="show" data-show>${scene(site.disciplines[0].picture)}</div>
+  <button type="button" class="hold" data-hold aria-label="Pause the changing text and pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2.5v14H7zM14.5 5H17v14h-2.5z"/></svg></button></div></section>
 <section class="band"><div class="in"><div class="lead"><h2>${hl(homeText.workHeading)}</h2><a class="more" href="${to('work/')}">All projects ${arrow}</a></div>
   ${grid([...projects].sort((a, b) => !!b.featured - !!a.featured), 9)}</div></section>
 <section class="band after"><div class="in"><div class="lead"><h2>${hl(homeText.servicesHeading)}</h2><a class="more" href="${to('services/')}">All services ${arrow}</a></div>${rows()}</div></section>
@@ -112,7 +111,7 @@ const services = () => `${head('services/')}<section class="band intro"><div cla
 
 const service = (d, i) => { const next = site.disciplines[(i + 1) % site.disciplines.length], seen = projects.filter(p => p.disciplines.includes(d.id)).slice(0, 3);
   return `${head('services/')}<section class="band servicepage"><div class="in"><div><p class="kind"><a href="${to('services/')}">Services</a> <span aria-hidden="true">/</span> ${esc(d.name)}</p><h1>${hl(d.heading || d.name)}</h1><p class="big">${esc(d.about || d.text)}</p>
-  <p class="acts">${startButton(d.id)}${seen.length ? `<a class="more" href="${to('work/', d.id)}">See the work</a>` : ''}</p></div><div class="stage">${icon(d.picture)}</div></div></section>
+  <p class="acts">${startButton(d.id)}${seen.length ? `<a class="more" href="${to('work/', d.id)}">See the work</a>` : ''}</p></div><div class="stage">${scene(d.picture)}</div></div></section>
 <section class="band"><div class="in pair"><div><h2>${esc(servicesText.getHeading)}</h2><ul class="points">${d.services.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
   ${d.fit.length ? `<div><h2>${esc(servicesText.fitHeading)}</h2><ul class="points">${d.fit.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}</div></section>
 ${seen.length ? `<section class="band"><div class="in"><div class="lead"><h2>${esc(servicesText.workHeading)}</h2><a class="more" href="${to('work/', d.id)}">All ${esc(d.name.replace(/^[A-Z][a-z]/, m => m.toLowerCase()))} work ${arrow}</a></div><div class="tiles">${seen.map(p => tile(p)).join('')}</div></div></section>` : ''}
@@ -212,7 +211,7 @@ write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32
 
 if (single) {
   const body = pages.map(([path, title, fn], i) => `<main data-page="${path.replace(/^work\/(?=.)/, '').replace(/\/$/, '') || 'home'}" data-title="${esc(title)}"${i ? ' hidden' : ''}>${fn()}</main>`).join('\n');
-  write('index.html', doc('', site.name, body, site.description, '<meta name="claude:search" content="Portfolio website draft for a designer. Light pages, a cut-out portrait between two large words, line icons that draw themselves, filterable project cards, case studies, an about page and a contact brief builder.">\n').replace('<a class="skip" href="#main">Skip to content</a>\n', ''));
+  write('index.html', doc('', site.name, body, site.description, '<meta name="claude:search" content="Portfolio website draft for a designer. Light pages, a headline whose second line changes with its illustration, line icons that draw themselves, filterable project cards, case studies, an about page and a contact brief builder.">\n').replace('<a class="skip" href="#main">Skip to content</a>\n', ''));
 } else {
   for (const [path, title, fn, desc] of pages) { root = '../'.repeat(path.split('/').length - 1) || './'; write(path + 'index.html', doc(path, title, `<main id="main">${fn()}</main>`, desc)); }
   root = site.url ? new URL(base).pathname : '/';
