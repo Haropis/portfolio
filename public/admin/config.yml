@@ -220,12 +220,9 @@ singletons:
       - { name: heroBottom, label: Big word in front of the portrait, widget: string, hint: Up to 8 letters fits best. }
       - { name: heroImage, label: Portrait, widget: image, required: false, hint: 'A PNG or WebP cut out from its background, head and shoulders, at least 1200 pixels wide.' }
       - { name: heroAlt, label: Describe the portrait, widget: string, required: false }
-      - { name: hello, label: Greeting, widget: string }
-      - { name: verb, label: Words before the typed part, widget: string, hint: 'For example "I make", as in I make brands.' }
-      - { name: heroCentre, label: Second line on the right, widget: string, required: false }
+      - { name: heroRole, label: What you do, widget: string, hint: Keep it under 40 letters. }
+      - { name: heroLine, label: Line under it, widget: string, required: false }
       - { name: heroRight, label: Line on the right, widget: string, required: false }
-      - { name: factBig, label: Large fact, widget: string, required: false, hint: 'For example 2019.' }
-      - { name: factSmall, label: Words above the large fact, widget: string, required: false }
       - { name: button, label: Headline button, widget: string }
       - { name: workHeading, label: Work heading, widget: string, hint: 'In any heading, put *asterisks* round the words to set in blue.' }
       - { name: workText, label: Work page introduction, widget: string, required: false }

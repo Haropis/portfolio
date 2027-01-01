@@ -9,7 +9,7 @@ document.documentElement.classList.add('js');
 const play = el => { el.classList.remove('go'); void el.getBoundingClientRect(); el.classList.add('go'); };
 const draw = new IntersectionObserver(list => list.forEach(e => { if (!e.isIntersecting) return; draw.unobserve(e.target); e.target.classList.add('seen'); setTimeout(play, 1300, e.target); }), { threshold: .35 });
 const watch = el => { draw.observe(el); (el.closest('a') || el).addEventListener('pointerenter', () => { if (el.classList.contains('seen')) play(el); }); };
-$$('.icon:not(.small)').forEach(watch); $$('.icon.small').forEach(el => el.classList.add('seen'));
+$$('.icon').forEach(watch);
 
 /* Blocks rise into place as the page scrolls. Anything already on screen stays put. */
 
@@ -23,19 +23,6 @@ if (!still.matches) {
 
 /* Words */
 
-const SOFT = 'cubic-bezier(.2,.8,.2,1)';
-// The old word rolls up and out, the new one rolls in, and the frame around them resizes to fit.
-function roll(chip, line, text, after) {
-  const word = $('[data-word]', chip), from = chip.offsetWidth;
-  if (still.matches) { word.textContent = text; line.textContent = after; return; }
-  const old = word.cloneNode(true); old.removeAttribute('data-word'); old.className = 'old'; word.after(old);
-  word.textContent = text;
-  const to = chip.offsetWidth;
-  old.animate([{ transform: 'none' }, { transform: 'translateY(-115%)' }], { duration: 480, easing: SOFT, fill: 'forwards' }).finished.then(() => old.remove());
-  word.animate([{ transform: 'translateY(115%)' }, { transform: 'none' }], { duration: 480, easing: SOFT });
-  chip.animate([{ width: from + 'px' }, { width: to + 'px' }], { duration: 480, easing: SOFT });
-  line.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140 }).finished.then(() => { line.textContent = after; line.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: SOFT }); });
-}
 const swap = (el, text) => { if (el.textContent === text) return; el.textContent = text; if (!still.matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); };
 
 // The work page: the icon at the top is redrawn for the discipline that was picked.
@@ -49,18 +36,10 @@ const makeStage = el => {
   } };
 };
 
-// Home page: what gets made, one discipline after another.
+// Home page: the portrait drifts a little against the words, which stay put.
 for (const el of $$('[data-hero]')) {
-  const list = JSON.parse($('[data-makes]', el).textContent), chip = $('[data-chip]', el), line = $('[data-line]', el), me = $('.me', el), strip = $('.strip', el.parentElement), hold = $('[data-hold]', strip);
-  let n = 0, playing = !still.matches, last = performance.now() + 1500, seen = true;
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(el);
-  const go = () => { n = (n + 1) % list.length; last = performance.now(); roll(chip, line, ...list[n]); };
-  const set = p => { playing = p; strip.classList.toggle('off', !p); hold.setAttribute('aria-label', p ? 'Pause the moving text' : 'Play the moving text'); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
-  hold.addEventListener('click', () => { set(!playing); if (playing) go(); });
-  set(playing);
-  setInterval(() => { if (playing && seen && !document.hidden && performance.now() - last > 3600) go(); }, 200);
-  // The portrait drifts a little against the words, which stay put.
-  if (me && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', e => { if (!still.matches) me.style.translate = `${(.5 - e.clientX / innerWidth) * 22}px ${(.5 - e.clientY / innerHeight) * 10}px`; });
+  const me = $('.me', el);
+  if (me && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', e => { if (!still.matches) me.style.translate = `${(.5 - e.clientX / innerWidth) * 16}px ${(.5 - e.clientY / innerHeight) * 8}px`; });
 }
 
 /* The fan of recent pieces */

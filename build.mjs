@@ -86,21 +86,13 @@ const foot = () => `<footer class="band foot"><div class="in"><div>${emblem('big
 /* Pages */
 
 const portrait = (extra = '') => aboutText.portrait ? `<img src="${img(aboutText.portrait)}" alt="${esc(aboutText.portraitAlt)}" ${extra}>` : '';
-const handles = '<i></i><i></i><i></i><i></i>';
-const pointer = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3L21 11L13 13.5L9.5 21Z"/></svg>';
 const home = () => `${head('home')}<section class="hero2" data-hero>
-  <h1><span class="unseen">${esc(site.name)}, ${esc(homeText.heroTop)} ${esc(homeText.heroBottom)}</span><span class="top-word" aria-hidden="true">${esc(homeText.heroTop)}</span><span class="low-word" aria-hidden="true">${esc(homeText.heroBottom)}<span class="sel">${handles}</span><span class="hand">${pointer}<span>${esc(site.name)}</span></span></span></h1>
+  <h1><span class="unseen">${esc(site.name)}, ${esc(homeText.heroTop)} ${esc(homeText.heroBottom)}</span><span class="top-word" aria-hidden="true">${esc(homeText.heroTop)}</span><span class="low-word" aria-hidden="true">${esc(homeText.heroBottom)}</span></h1>
   ${homeText.heroImage ? `<img class="me" src="${img(homeText.heroImage)}" alt="${esc(homeText.heroAlt)}" fetchpriority="high">` : ''}
-  <svg class="sketch one" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="16"/><path d="M60 8V112M8 60H112"/></svg>
-  <svg class="sketch two" viewBox="0 0 230 100" aria-hidden="true"><path class="ln" pathLength="1" d="M12 78C70 78 52 18 112 18S156 82 218 62"/><path class="thin" d="M66 18H158"/><path class="an" d="M7 73h10v10H7zM107 13h10v10h-10zM213 57h10v10h-10z"/><circle cx="66" cy="18" r="5"/><circle cx="158" cy="18" r="5"/></svg>
-  <div class="say"><p>${esc(homeText.hello)}</p><p class="niche"><span class="unseen">${esc(homeText.verb)} ${site.disciplines.map(d => esc(d.makes)).join(', ')}</span><span aria-hidden="true">${esc(homeText.verb)} <span class="chip" data-chip><span class="roll"><b data-word>${esc(site.disciplines[0].makes)}</b></span>${handles}</span></span></p><p class="line" data-line aria-hidden="true">${esc(site.disciplines[0].text)}</p></div>
-  <p class="right">${[homeText.heroRight, homeText.heroCentre].filter(Boolean).map(esc).join('<br>')}</p>
-  ${homeText.factBig ? `<p class="fact"><span>${esc(homeText.factSmall)}</span> <b>${esc(homeText.factBig)}</b></p>` : ''}
-  <a class="btn go" href="${to('work/')}">${esc(homeText.button)} ${arrow}</a>
-  <span hidden data-makes>${esc(JSON.stringify(site.disciplines.map(d => [d.makes, d.text])))}</span>
+  <div class="role"><p>${esc(homeText.heroRole)}</p><p>${esc(homeText.heroLine)}</p></div>
+  <p class="right">${esc(homeText.heroRight)}</p>
+  <a class="go" href="${to('work/')}">${esc(homeText.button)} ${arrow}</a>
 </section>
-<div class="strip"><div class="run" aria-hidden="true">${[0, 1].map(() => `<ul>${[0, 1].map(() => site.disciplines.map(d => `<li>${icon(d.picture, 'small')}${esc(d.name)}</li>`).join('')).join('')}</ul>`).join('')}</div>
-  <button type="button" class="hold" data-hold aria-label="Pause the moving text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2.5v14H7zM14.5 5H17v14h-2.5z"/></svg></button></div>
 <section class="band"><div class="in"><div class="lead"><h2>${hl(homeText.workHeading)}</h2><a class="more" href="${to('work/')}">All projects ${arrow}</a></div>
   ${grid([...projects].sort((a, b) => !!b.featured - !!a.featured), 9)}</div></section>
 <section class="band after"><div class="in"><div class="lead"><h2>${hl(homeText.servicesHeading)}</h2><a class="more" href="${to('services/')}">All services ${arrow}</a></div>${rows()}</div></section>

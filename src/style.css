@@ -51,49 +51,28 @@ a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 .menu div{position:absolute;inset:100% 0 auto;z-index:5;display:grid;background:#fff;padding:4px max(4.5vw,18px) 32px;border-bottom:1px solid var(--line)}
 .menu .start{justify-self:stretch;justify-content:center;margin-top:10px;font-size:18px;min-height:54px}.menu a:not(.start){font-size:26px;font-weight:520;letter-spacing:-.02em;text-decoration:none;padding:15px 0;border-top:1px solid var(--line)}
 
-/* Home page. One word behind the portrait, one in front as if it had just been dragged into place. */
-.hero2{--w:min(14.2vw,27svh);--x:max(3.4vw,20px);--tall:clamp(540px,calc(100svh - var(--bar) - 64px),1000px);--me:calc(var(--tall)*.93);position:relative;isolation:isolate;overflow:hidden;height:var(--tall);
-  background:linear-gradient(168deg,color-mix(in srgb,var(--hot) 20%,#fff),color-mix(in srgb,var(--hot) 58%,#fff) 40%,color-mix(in srgb,var(--hot) 76%,#0b46c9) 72%);font-size:clamp(15px,1.2vw,19px);line-height:1.42;font-weight:540}
+/* Home page. One word behind the portrait, one in front, on a single quiet blue. */
+.hero2{--w:min(16.1vw,30svh);--x:max(3.4vw,20px);--tall:clamp(540px,calc(100svh - var(--bar)),1080px);--me:calc(var(--tall)*.93);--navy:color-mix(in srgb,var(--hot) 9%,#071433);--low:color-mix(in srgb,var(--hot) 30%,#4c5e80);
+  position:relative;isolation:isolate;overflow:hidden;height:var(--tall);color:var(--navy);
+  background:linear-gradient(172deg,color-mix(in srgb,var(--hot) 12%,#dcdfe4),color-mix(in srgb,var(--hot) 22%,#b7bdc5) 44%,var(--low) 84%)}
 .hero2>*{position:absolute}
-.hero2 h1{inset:0;font-size:var(--w);font-weight:760;font-stretch:100%;line-height:.74;letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap}
+.hero2 h1{inset:0;font-size:var(--w);font-weight:620;font-stretch:100%;line-height:.74;letter-spacing:-.065em;text-transform:uppercase;white-space:nowrap}
 .top-word,.low-word{position:absolute}
-.top-word{left:calc(var(--x) - .05em);top:calc(7.5% + .02em)}
-.low-word{right:calc(var(--x) + .1em);bottom:12.5%;z-index:3;color:#fff}
-.me{z-index:1;bottom:-10px;left:50%;height:var(--me);width:auto;max-width:none;margin-left:calc(var(--me)*-.57);filter:drop-shadow(0 0 32px #0a2a6a59)}
-/* The selection frame and its four handles */
-.sel,.chip{--hs:9px}
-.sel{position:absolute;inset:-.1em -.07em -.1em -.06em;border:2px solid #fff}
-.sel i,.chip>i{position:absolute;width:var(--hs);height:var(--hs);background:#fff;border:2px solid var(--deep);box-sizing:content-box;translate:-50% -50%}
-.sel i:nth-of-type(1),.chip>i:nth-of-type(1){left:0;top:0}.sel i:nth-of-type(2),.chip>i:nth-of-type(2){left:100%;top:0}.sel i:nth-of-type(3),.chip>i:nth-of-type(3){left:0;top:100%}.sel i:nth-of-type(4),.chip>i:nth-of-type(4){left:100%;top:100%}
-.hand{position:absolute;left:-.02em;top:calc(100% + .07em);display:flex;align-items:start;font-size:15px;line-height:1;letter-spacing:0;font-weight:600;text-transform:none}
-.hand svg{width:26px;fill:var(--ink);stroke:#fff;stroke-width:1.6}.hand span{background:var(--ink);padding:7px 11px;border-radius:3px 10px 10px;margin:17px 0 0 -4px}
-.sketch{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
-.sketch.one{width:clamp(50px,5.4vw,92px);right:24%;top:13%;stroke-width:2.2}
-.sketch.two{width:clamp(130px,14vw,230px);right:var(--x);top:53%;z-index:2}.sketch .thin{stroke-width:1.4}.sketch .an{fill:#fff;stroke-width:2}.sketch.two circle{fill:var(--ink);stroke:none}
-.hero2 .say{left:var(--x);top:37%;z-index:4;width:22em;max-width:28vw}
-.hero2 .niche{height:auto;white-space:nowrap;font-size:1.5em;font-weight:640;letter-spacing:-.02em;margin-top:10px}
-.chip{display:inline-block;position:relative;border:2px solid var(--deep);background:#ffffff8c;margin-left:.16em;vertical-align:middle;--hs:5px}
-.roll{display:block;overflow:hidden;position:relative;padding:.12em .36em}.roll b{display:block;font:inherit;white-space:pre}.roll .old{position:absolute;left:.36em;top:.12em}
-.hero2 .line:is(p){font-size:1em;margin-top:16px;height:4.3em;max-width:18em}
-.hero2 .right{right:var(--x);top:37%;z-index:4;text-align:right}
-.fact{left:var(--x);bottom:calc(12.5% + 74px);z-index:4;display:grid}.fact b{font-size:2.6em;font-weight:660;letter-spacing:-.04em;line-height:1.1}
-.hero2 .go{left:var(--x);bottom:calc(12.5% - 6px);z-index:4;border-radius:99px}
-.strip{position:relative;background:var(--ink);color:#fff;height:64px;overflow:hidden;--card:var(--ink)}
-.run{display:flex;width:max-content;height:100%;animation:run 48s linear infinite}.strip.off .run{animation-play-state:paused}
-.run ul{display:flex;align-items:center}.run li{display:flex;align-items:center;gap:14px;font-weight:560;font-size:18px;padding-inline:28px;white-space:nowrap}.run .icon{width:36px;--deep:var(--hot)}
-@keyframes run{to{transform:translateX(-50%)}}
-.hold{position:absolute;right:0;top:0;width:76px;height:64px;padding:0 0 0 14px;border:0;background:linear-gradient(90deg,transparent,var(--ink) 34%);color:#fff;display:grid;place-items:center;cursor:pointer}
-.hold:focus-visible{outline-offset:-6px}
+.top-word{left:calc(var(--x) - .05em);top:calc(7% + .02em)}
+.low-word{right:calc(var(--x) - .01em);bottom:7%;z-index:3;color:#fff}
+.me{z-index:1;bottom:-10px;left:50%;height:var(--me);width:auto;max-width:none;margin-left:calc(var(--me)*-.57)}
+.role{left:var(--x);top:43%;z-index:4;max-width:23vw}
+.role p:first-child{font-size:clamp(20px,1.95vw,34px);font-weight:600;line-height:1.16;letter-spacing:-.025em;text-wrap:balance}
+.role p+p{margin-top:14px;font-size:clamp(15px,1.1vw,18px);line-height:1.5;max-width:17em}
+.hero2 .right{right:var(--x);top:43%;z-index:4;font-size:clamp(15px,1.1vw,18px);font-weight:560}
+.hero2 .go{left:var(--x);bottom:7%;z-index:4;display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-size:clamp(17px,1.3vw,21px);font-weight:580;text-decoration:none;background:linear-gradient(#fff,#fff) 0 100%/100% 1.5px no-repeat;transition:background-size .5s var(--out)}
+.hero2 .go:hover{background-size:0 1.5px}.hero2 .go .arrow{transform:rotate(-45deg)}.hero2 .go:hover .arrow{transform:none}
 @media(prefers-reduced-motion:no-preference){
-  .me{transition:translate .9s var(--out);animation:lift-in 1s var(--out) both}
-  .top-word{animation:slide-in .9s var(--out) both}
-  .low-word{animation:drag 1.5s .35s cubic-bezier(.5,0,.15,1) both}.hand{animation:show .25s .2s both}.sel i{animation:pop .35s 1.8s backwards}
-  .sketch.one{animation:turn 1.6s .5s var(--out) both}.js .sketch.two .ln{stroke-dasharray:1;animation:ink-in 1.3s .9s var(--ease) both}.sketch.two>:not(.ln){animation:show .4s 2s both}
-  .hero2 .say,.hero2 .right,.fact,.hero2 .go{animation:lift-in .8s .55s var(--out) both}
+  .me{transition:translate .9s var(--out);animation:lift-in 1.2s var(--out) both}
+  .top-word{animation:slide-in 1.2s .1s var(--out) both}.low-word{animation:slide-back 1.2s .3s var(--out) both}
+  .role,.hero2 .right,.hero2 .go{animation:lift-in 1s .7s var(--out) both}
 }
-@keyframes lift-in{from{transform:translateY(26px);opacity:0}}@keyframes slide-in{from{transform:translateX(-7%);opacity:0}}@keyframes show{from{opacity:0}}@keyframes pop{50%{scale:1.7}}
-@keyframes drag{from{transform:translate(-9%,58%) rotate(-3deg);opacity:0}18%{transform:translate(-9%,58%) rotate(-3deg);opacity:1}}
-@keyframes turn{from{transform:rotate(-180deg) scale(.4);opacity:0}}@keyframes ink-in{from{stroke-dashoffset:1}}
+@keyframes lift-in{from{transform:translateY(26px);opacity:0}}@keyframes slide-in{from{transform:translateX(-6%);opacity:0}}@keyframes slide-back{from{transform:translateX(6%);opacity:0}}
 
 /* The work page's hero. Every row has a fixed size, so nothing moves when the discipline changes. */
 .hero{padding-block:0 32px}
@@ -104,7 +83,6 @@ a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 .say .acts{margin-top:28px}
 .stage{grid-area:stage;display:grid;place-items:center}
 .stage .icon{width:min(100%,460px)}
-.hold svg{width:20px;fill:currentColor}
 .short .in{min-height:0;gap:8px 4vw}.short .stage .icon{width:min(100%,290px)}.short h1{white-space:nowrap}
 
 /* Icons. Lines draw in when they come into view, then each icon makes its own small movement. */
@@ -118,7 +96,7 @@ a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 .icon g{transform-box:fill-box;transform-origin:50% 50%}
 .icon .lift{transform:translateY(-8px)}.icon .fan{transform-origin:50% 100%}.icon .fan.a{transform:translate(-32px,4px) rotate(-11deg)}.icon .fan.b{transform:translate(32px,4px) rotate(11deg)}
 .icon .mk{stroke-width:calc(var(--sw)*7.2)}
-.icon.small{--sw:7}.icon.mid{--sw:4.4}
+.icon.mid{--sw:4.4}
 @media(prefers-reduced-motion:no-preference){
   .js .icon .ln{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}.js .icon.seen .ln{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1.2s var(--ease),opacity .01s}
   .js .icon :is(.fi,.an,.gd,.cur,.go-dot){opacity:0}.js .icon.seen :is(.fi,.an,.cur,.go-dot){opacity:1;transition:opacity .5s .8s}.js .icon.seen .gd{opacity:.45;transition:opacity .5s}
@@ -272,14 +250,11 @@ figcaption{margin-top:14px;color:var(--soft)}
   .who .in,.pair,.servicepage .in,.aboutpage .in,.contactpage .in,.cols,.split{grid-template-columns:minmax(0,1fr)}
   .steps{grid-auto-flow:row}
   :root{--bar:64px}.top nav{grid-template-columns:1fr auto}.links,nav>.start{display:none}.menu{display:block}
-  .hero2{--w:calc((100vw - 2*var(--x) - 14px)/5.02);--tall:clamp(590px,calc(100svh - var(--bar) - 56px),820px);--me:calc(var(--tall) - 250px)}
-  .hero2 .right,.fact,.sketch{display:none}
-  .top-word{top:34px}.low-word{bottom:244px;right:calc(var(--x) + 7px)}
-  .me{bottom:196px}.hand{left:auto;right:14px;top:calc(100% + 8px);font-size:13px}.hand svg{width:21px}.hand span{margin-top:13px;padding:5px 9px}
-  .hero2 .say{top:auto;bottom:88px;max-width:none;width:auto;right:var(--x)}.hero2 .niche{margin-top:4px;font-size:1.4em}.hero2 .line:is(p){margin-top:8px;height:2.9em;max-width:none}
-  .hero2 .go{right:var(--x);bottom:22px;justify-content:center}
-  .hero2::after{content:"";position:absolute;inset:auto 0 0;height:226px;z-index:2;background:linear-gradient(transparent,var(--field) 30px)}
-  .strip,.hold{height:56px}
+  .hero2{--w:calc((100vw - 2*var(--x))/4.77);--tall:clamp(560px,calc(100svh - var(--bar)),840px);--me:calc(var(--tall) - 232px)}
+  .top-word{top:34px}.low-word{bottom:206px}.me{bottom:178px}
+  .hero2::after{content:"";position:absolute;inset:auto 0 0;height:240px;z-index:2;background:linear-gradient(transparent,var(--low) 62px)}
+  .role{top:auto;bottom:84px;right:var(--x);max-width:none;color:#fff}.role p+p{margin-top:6px;max-width:none}
+  .hero2 .right{display:none}.hero2 .go{bottom:22px}
   .servicepage .stage{justify-items:center}.servicepage .icon{width:min(60vw,320px)}
   .lead-art{aspect-ratio:4/3}
   .sheet{grid-template-columns:minmax(0,1fr)}
