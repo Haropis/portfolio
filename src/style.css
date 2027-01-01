@@ -51,18 +51,44 @@ a:hover>.arrow,a:hover .in>.arrow{transform:translateX(4px)}
 .menu div{position:absolute;inset:100% 0 auto;z-index:5;display:grid;background:#fff;padding:4px max(4.5vw,18px) 32px;border-bottom:1px solid var(--line)}
 .menu .start{justify-self:stretch;justify-content:center;margin-top:10px;font-size:18px;min-height:54px}.menu a:not(.start){font-size:26px;font-weight:520;letter-spacing:-.02em;text-decoration:none;padding:15px 0;border-top:1px solid var(--line)}
 
-/* Home page. Two lines, a sentence and one illustration. Each has its own fixed space, so nothing moves when they change. */
-.opener{padding-block:0}
-.opener .in{position:relative;min-height:clamp(540px,calc(100svh - var(--bar)),900px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:center;padding-block:40px}
-.tell h1{font-size:clamp(44px,5.9vw,94px);line-height:1.08}
+/* Home page. The first screen is a canvas: a large headline, one illustration, and real work running along the bottom.
+   Each part has its own fixed space, so nothing moves when the words change. */
+.opener{--edge:max(4.2vw,18px,(100vw - 1800px)/2);padding:0;overflow:clip;isolation:isolate}
+.opener::before,.opener::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,color-mix(in srgb,var(--ink) 20%,transparent) 1.2px,transparent 1.5px) 50% 0/28px 28px}
+.opener::before{mask:linear-gradient(#000,#000 55%,transparent 88%)}
+.opener::after{background-image:radial-gradient(circle,var(--deep) 1.9px,transparent 2.3px);mask:radial-gradient(230px at var(--mx,-400px) var(--my,-400px),#000,transparent)}
+.opener .in{max-width:none;padding:clamp(28px,4.6svh,60px) var(--edge) clamp(26px,4svh,48px);display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:clamp(20px,2.6vw,48px);align-items:center}
+.tell h1{font-size:clamp(44px,min(7vw,15svh),136px);line-height:1;letter-spacing:-.05em}
 .tell h1>span:not(.unseen){display:block;white-space:nowrap}
-.roll{position:relative;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em;color:var(--deep)}.roll b{display:block;font:inherit}.roll .old{position:absolute;inset:0 auto auto 0}
-.tell .big{min-height:3em;max-width:25em;margin-top:26px;color:var(--soft);text-wrap:balance}
-.tell .acts{margin-top:28px}
-.show{aspect-ratio:560/460}
-.hold{position:absolute;right:-10px;bottom:22px;width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}.hold svg{width:20px;fill:currentColor}
-@media(prefers-reduced-motion:no-preference){.tell>*{animation:lift-in .9s var(--out) both}.tell>:nth-child(2){animation-delay:.12s}.tell>:nth-child(3){animation-delay:.24s}}
-@keyframes lift-in{from{transform:translateY(24px);opacity:0}}
+.roll{position:relative;overflow:hidden;padding-block:.06em .22em;margin-bottom:-.22em;color:var(--deep)}.roll b{display:block;font:inherit}.roll .old{position:absolute;inset:.06em auto auto 0}
+.tell .big{min-height:3em;max-width:25em;margin-top:clamp(16px,2.6svh,28px);color:var(--soft);text-wrap:balance}
+.tell .acts{margin-top:clamp(14px,2.4svh,28px)}
+.show{aspect-ratio:560/460;width:min(100%,62svh);margin-inline:auto;transition:transform .5s var(--out)}
+.ticks{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+.ticks button{border:0;background:none;padding:0;height:44px;cursor:pointer;display:grid;place-items:center}
+.ticks [data-tick]{width:34px}.ticks i{display:block;width:100%;height:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden;position:relative}
+.ticks [data-tick]:hover i{background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.ticks [aria-pressed=true] i::after{content:"";position:absolute;inset:0;background:var(--deep);transform-origin:left}.playing .ticks [aria-pressed=true] i::after{animation:grow 5.6s linear}
+@keyframes grow{from{transform:scaleX(0)}}
+.hold{width:44px}.hold svg{width:18px;fill:currentColor}
+.ribbon{display:flex;gap:clamp(10px,1.2vw,18px);height:clamp(222px,calc(37svh + 32px),432px);padding:14px var(--edge) 0;scroll-padding-inline:var(--edge);overflow:auto hidden;scrollbar-width:none}.ribbon::-webkit-scrollbar{display:none}
+.ribbon a{display:block;height:100%;border-radius:var(--r);overflow:hidden;transition:transform .5s var(--out)}.ribbon img{height:100%;width:auto;max-width:none}
+.ribbon li{flex:none;height:calc(100% - 18px)}.ribbon li:nth-child(even){margin-top:18px}
+@media(hover:hover){.ribbon a:hover{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:no-preference){.tell>*,.opener .side{animation:lift-in .9s var(--out) both}.tell>:nth-child(2){animation-delay:.1s}.tell>:nth-child(3),.opener .side{animation-delay:.2s}
+  .ribbon li{animation:lift-far 1.1s calc(.3s + var(--i,0)*.07s) var(--out) both}.ribbon li:nth-child(2){--i:1}.ribbon li:nth-child(3){--i:2}.ribbon li:nth-child(4){--i:3}.ribbon li:nth-child(n+5){--i:4}
+  @supports(animation-timeline:scroll()){.ribbon li{animation:lift-far 1.1s calc(.3s + var(--i,0)*.07s) var(--out) both,slide linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 120vh}}
+}
+@keyframes lift-in{from{transform:translateY(24px);opacity:0}}@keyframes lift-far{from{transform:translateY(120px);opacity:0}}@keyframes slide{to{translate:-34vw 0}}
+/* A large statement whose words fill in */
+.say-it{padding-block:clamp(110px,15vw,230px) clamp(60px,8vw,120px)}
+.say-it p{font-size:clamp(30px,4.5vw,72px);line-height:1.14;letter-spacing:-.036em;font-weight:600;font-stretch:104%;text-wrap:pretty}
+.say-it span{opacity:.2;transition:opacity .45s}.say-it .lit{opacity:1}
+/* The label that follows the pointer over a project */
+.tag{position:fixed;left:0;top:0;z-index:20;pointer-events:none;margin:-22px 0 0 -62px;width:124px;text-align:center;padding:12px 0;border-radius:99px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;line-height:20px;scale:.4;opacity:0;transition:scale .35s var(--out),opacity .2s}.tag.on{scale:1;opacity:1}
+/* A project's picture grows from its card into the top of its page */
+.lead-art{view-transition-name:lead}
+::view-transition-group(lead){animation-duration:.65s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(lead),::view-transition-new(lead){height:100%;width:100%;object-fit:cover;overflow:clip}
 
 /* The work page's hero. Every row has a fixed size, so nothing moves when the discipline changes. */
 .hero{padding-block:0 32px}
@@ -173,6 +199,9 @@ a:hover .ring{background:var(--hot);border-color:var(--hot)}a:hover .ring .arrow
 .foot .in{display:grid;grid-template-columns:minmax(0,2.4fr) 1fr 1fr 1fr;gap:32px}
 .foot .big{width:56px;height:auto;margin:0 0 26px}
 .foot b{display:block;font-size:26px;font-weight:560;letter-spacing:-.025em;margin-bottom:8px}.foot p{color:#ffffffb3}
+.foot{overflow:clip;padding-bottom:0}
+.foot .giant{font-size:calc((100vw - 2*max(4.5vw,18px))/(var(--len)*.512));font-weight:660;font-stretch:106%;letter-spacing:-.06em;line-height:.8;white-space:nowrap;color:var(--hot);margin:clamp(56px,8vw,120px) 0 0 -.05em;padding-bottom:.2em;overflow:clip}
+.giant span{display:inline-block;transition:transform .9s calc(var(--k)*55ms) var(--out)}.giant.wait span{transform:translateY(110%)}
 .foot a{display:inline-block;padding:7px 0;text-decoration:none}.foot a:hover{text-decoration:underline}
 
 .workpage .band+.band,.workpage .hero~.band{padding-top:clamp(32px,4vw,56px)}
@@ -244,8 +273,8 @@ figcaption{margin-top:14px;color:var(--soft)}
   .who .in,.pair,.servicepage .in,.aboutpage .in,.contactpage .in,.cols,.split{grid-template-columns:minmax(0,1fr)}
   .steps{grid-auto-flow:row}
   :root{--bar:64px}.top nav{grid-template-columns:1fr auto}.links,nav>.start{display:none}.menu{display:block}
-  .opener .in{grid-template-columns:minmax(0,1fr);align-content:center;min-height:calc(100svh - var(--bar));gap:26px;padding-block:30px 34px}
-  .tell h1{font-size:clamp(38px,11.6vw,80px)}.tell .big{margin-top:16px}.tell .acts{margin-top:20px}.show{width:min(100%,520px)}.hold{bottom:6px}
+  .opener .in{grid-template-columns:minmax(0,1fr);gap:18px;padding-block:30px 20px}
+  .tell h1{font-size:clamp(36px,12.9vw,96px)}.tell .acts{margin-top:18px}.show{width:min(100%,440px)}.ribbon{height:262px}
   .servicepage .stage{justify-items:center}.servicepage .icon{width:min(60vw,320px)}
   .lead-art{aspect-ratio:4/3}
   .sheet{grid-template-columns:minmax(0,1fr)}

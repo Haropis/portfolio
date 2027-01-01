@@ -39,12 +39,12 @@ const makeStage = el => {
 // Home page: the second line of the headline, the sentence and the illustration change together. Everything else stays put.
 const SOFT = 'cubic-bezier(.2,.8,.2,1)';
 for (const el of $$('[data-hero]')) {
-  const list = JSON.parse(el.dataset.list), word = $('[data-word]', el), line = $('[data-line]', el), show = $('[data-show]', el), hold = $('[data-hold]', el);
+  const list = JSON.parse(el.dataset.list), word = $('[data-word]', el), line = $('[data-line]', el), show = $('[data-show]', el), hold = $('[data-hold]', el), ticks = $$('[data-tick]', el);
   let n = 0, playing = !still.matches, last = performance.now(), seen = true;
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(el);
   const put = () => { show.innerHTML = scene(list[n][2]); const s = show.firstElementChild; void s.getBoundingClientRect(); watch(s); };
-  const go = () => {
-    n = (n + 1) % list.length; last = performance.now();
+  const go = (to = (n + 1) % list.length) => {
+    n = to; last = performance.now(); ticks.forEach((t, k) => t.setAttribute('aria-pressed', k === n));
     const [makes, text] = list[n];
     if (still.matches) { word.textContent = makes; line.textContent = text; put(); return; }
     const old = word.cloneNode(true); old.removeAttribute('data-word'); old.className = 'old'; word.after(old); word.textContent = makes;
@@ -53,10 +53,40 @@ for (const el of $$('[data-hero]')) {
     line.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).finished.then(() => { line.textContent = text; line.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450 }); });
     show.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(a => { put(); a.cancel(); });
   };
-  const set = p => { playing = p; hold.setAttribute('aria-label', `${p ? 'Pause' : 'Play'} the changing text and pictures`); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
+  const set = p => { playing = p; el.classList.toggle('playing', p); hold.setAttribute('aria-label', `${p ? 'Pause' : 'Play'} the changing text and pictures`); $('path', hold).setAttribute('d', p ? 'M7 5h2.5v14H7zM14.5 5H17v14h-2.5z' : 'M8 5l11 7-11 7z'); };
   hold.addEventListener('click', () => { set(!playing); if (playing) go(); });
+  ticks.forEach((t, k) => t.addEventListener('click', () => { if (k !== n) go(k); set(false); }));
   set(playing);
+  // The canvas lights up under the pointer, and the illustration leans towards it.
+  if (!still.matches && matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    el.style.setProperty('--mx', x + 'px'); el.style.setProperty('--my', y + 'px');
+    show.style.transform = `perspective(1100px) rotateY(${(x / r.width - .5) * 9}deg) rotateX(${(.5 - y / r.height) * 7}deg)`;
+  });
   setInterval(() => { if (playing && seen && !document.hidden && performance.now() - last > 5600) go(); }, 200);
+}
+
+/* The large statement fills in word by word as it is scrolled past */
+
+for (const el of $$('[data-fill]')) if (!still.matches) {
+  el.innerHTML = el.textContent.trim().split(/\s+/).map(w => { const s = document.createElement('span'); s.textContent = w; return s.outerHTML; }).join(' ');
+  const words = [...el.children];
+  const fill = () => { const r = el.getBoundingClientRect(); if (!r.height) return; const k = (innerHeight * .86 - r.top) / (r.height + innerHeight * .34) * words.length; words.forEach((w, i) => w.classList.toggle('lit', i < k)); };
+  addEventListener('scroll', fill, { passive: true }); addEventListener('hashchange', () => setTimeout(fill)); fill();
+}
+
+/* The closing wordmark rises letter by letter */
+
+for (const el of $$('[data-giant]')) if (!still.matches) { el.classList.add('wait'); new IntersectionObserver(([e]) => el.classList.toggle('wait', !e.isIntersecting), { threshold: .25 }).observe(el); }
+
+/* Projects: a label follows the pointer, and the picture that was clicked grows into the project page */
+
+const views = $$('[data-view]');
+for (const a of views) a.addEventListener('click', () => { views.forEach(o => { (o.querySelector('.frame') || o).style.viewTransitionName = ''; }); (a.querySelector('.frame') || a).style.viewTransitionName = 'lead'; });
+if (views.length && matchMedia('(hover: hover)').matches) {
+  const tag = document.createElement('div'); tag.className = 'tag'; tag.setAttribute('aria-hidden', 'true'); tag.textContent = 'View project'; document.body.append(tag);
+  addEventListener('pointermove', e => { const on = e.target.closest?.('.frame, .ribbon a'); tag.classList.toggle('on', !!on); if (on) tag.style.translate = `${e.clientX}px ${e.clientY}px`; }, { passive: true });
+  addEventListener('scroll', () => tag.classList.remove('on'), { passive: true });
 }
 
 /* The fan of recent pieces */
@@ -114,7 +144,7 @@ function route() {
   $$('.menu').forEach(d => { d.open = false; });
   scrollTo(0, 0);
 }
-addEventListener('hashchange', route); route();
+addEventListener('hashchange', () => { if (single && document.startViewTransition && !still.matches) document.startViewTransition(route); else route(); }); route();
 
 /* Brief builder. A "Start a project" button on a service page ticks that service. */
 

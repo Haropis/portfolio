@@ -219,6 +219,7 @@ singletons:
       - { name: heroStart, label: First line of the headline, widget: string, hint: 'The second line changes. Its words come from each discipline.' }
       - { name: button, label: Headline button, widget: string }
       - { name: button2, label: Headline link, widget: string }
+      - { name: statement, label: Large statement, widget: text, required: false, hint: One or two sentences. The words fill in as the page scrolls. }
       - { name: workHeading, label: Work heading, widget: string, hint: 'In any heading, put *asterisks* round the words to set in blue.' }
       - { name: workText, label: Work page introduction, widget: string, required: false }
       - { name: servicesHeading, label: Disciplines heading, widget: string }

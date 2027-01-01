@@ -57,7 +57,7 @@ const cover = p => {
 
 const menu = [['work/', 'Work'], ['services/', 'Services'], ['about/', 'About']];
 const names = p => p.disciplines.map(d => disc[d].name).join(', ');
-const tile = (p, off) => `<a class="tile" href="${to(`work/${p.slug}/`)}" data-d="${p.disciplines.join(' ')}"${off === true ? ' hidden' : ''}>
+const tile = (p, off) => `<a class="tile" data-view href="${to(`work/${p.slug}/`)}" data-d="${p.disciplines.join(' ')}"${off === true ? ' hidden' : ''}>
   <span class="frame" style="background:${p.color}">${off === true ? cover(p).replaceAll('<img ', '<img loading="lazy" ') : cover(p)}</span>
   <b>${esc(p.title)}</b><span class="sum">${esc(p.summary)}</span><span class="by"><i>${esc(names(p))}</i><span class="ring">${arrow}</span></span></a>`;
 // Filter pills over a grid of equal cards. Disciplines without a visible project are left out. `most` caps how many cards show at once.
@@ -81,7 +81,8 @@ const head = current => `<header class="top"><nav aria-label="Main"><a class="ho
 const foot = () => `<footer class="band foot"><div class="in"><div>${emblem('big')}<b>${esc(site.name)}</b><p>${esc(site.fullName)}<br>${[site.studio, site.location].filter(Boolean).map(esc).join(', ')}</p></div>
   <ul>${[...menu, ['contact/', 'Contact']].map(([u, l]) => `<li><a href="${to(u)}">${l}</a></li>`).join('')}</ul>
   <ul>${site.disciplines.map(d => `<li><a href="${to(`services/${d.id}/`)}">${esc(d.name)}</a></li>`).join('')}</ul>
-  <ul>${site.socials.map(s => `<li><a href="${esc(s.url)}" rel="me">${esc(s.label)}</a></li>`).join('')}</ul></div></footer>`;
+  <ul>${site.socials.map(s => `<li><a href="${esc(s.url)}" rel="me">${esc(s.label)}</a></li>`).join('')}</ul></div>
+  <p class="giant" aria-hidden="true" data-giant style="--len:${site.name.length}">${[...site.name].map((c, k) => `<span style="--k:${k}">${esc(c)}</span>`).join('')}</p></footer>`;
 
 /* Pages */
 
@@ -90,16 +91,23 @@ const home = () => `${head('home')}<section class="band opener" data-hero data-l
   <div class="tell"><h1><span class="unseen">${esc(homeText.heroStart)} ${site.disciplines.map(d => esc(d.makes)).join(', ')}</span><span aria-hidden="true">${esc(homeText.heroStart)}</span><span class="roll" aria-hidden="true"><b data-word>${esc(site.disciplines[0].makes)}</b></span></h1>
   <p class="big" data-line>${esc(site.disciplines[0].text)}</p>
   <p class="acts"><a class="btn" href="${to('work/')}">${esc(homeText.button)} ${arrow}</a><a class="more" href="${to('services/')}">${esc(homeText.button2)}</a></p></div>
-  <div class="show" data-show>${scene(site.disciplines[0].picture)}</div>
-  <button type="button" class="hold" data-hold aria-label="Pause the changing text and pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2.5v14H7zM14.5 5H17v14h-2.5z"/></svg></button></div></section>
+  <div class="side"><div class="show" data-show>${scene(site.disciplines[0].picture)}</div>
+  <div class="ticks" role="group" aria-label="Choose what to show">${site.disciplines.map((d, k) => `<button type="button" data-tick aria-label="${esc(d.name)}" aria-pressed="${!k}"><i></i></button>`).join('')}<button type="button" class="hold" data-hold aria-label="Pause the changing text and pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h2.5v14H7zM14.5 5H17v14h-2.5z"/></svg></button></div></div></div>
+  ${ribbon()}</section>
+${homeText.statement ? `<section class="band say-it"><p class="in" data-fill>${esc(homeText.statement)}</p></section>` : ''}
 <section class="band"><div class="in"><div class="lead"><h2>${hl(homeText.workHeading)}</h2><a class="more" href="${to('work/')}">All projects ${arrow}</a></div>
   ${grid([...projects].sort((a, b) => !!b.featured - !!a.featured), 9)}</div></section>
 <section class="band after"><div class="in"><div class="lead"><h2>${hl(homeText.servicesHeading)}</h2><a class="more" href="${to('services/')}">All services ${arrow}</a></div>${rows()}</div></section>
 <section class="band who after"><div class="in"><div><h2>${hl(homeText.introHeading)}</h2>${paras(homeText.introText)}<p class="acts"><a class="btn" href="${to('about/')}">More about me ${arrow}</a></p></div>${deck()}</div></section>
 ${contactBand()}${foot()}`;
 
+// One picture for each project, at its full size where there is one.
+const full = s => { const f = s.replace('/thumbs/', '/'); return existsSync(new URL('public' + f, import.meta.url)) ? f : s; };
+const shown = () => projects.filter(p => p.cover.images.length).sort((a, b) => !!b.featured - !!a.featured);
+// Real work along the bottom of the first screen. It slides sideways as the page scrolls.
+const ribbon = () => `<ul class="ribbon" aria-label="Recent projects">${shown().slice(0, 9).map(p => `<li><a href="${to(`work/${p.slug}/`)}" data-view style="background:${p.color}"><img src="${img(full(p.cover.images[0]))}" alt="${esc(p.title)}" decoding="async"></a></li>`).join('')}</ul>`;
 // A fan of recent pieces. The top card goes to the back when the visitor moves on.
-const deck = () => { const list = projects.filter(p => p.cover.images.length).sort((a, b) => !!b.featured - !!a.featured).slice(0, 5), full = s => { const f = s.replace('/thumbs/', '/'); return existsSync(new URL('public' + f, import.meta.url)) ? f : s; };
+const deck = () => { const list = shown().slice(0, 5);
   return list.length < 2 ? '' : `<div class="deck" data-deck><ol>${list.map((p, i) => `<li style="--i:${i};background:${p.color}"${i ? ' inert' : ''}><a href="${to(`work/${p.slug}/`)}"><img class="${p.cover.layout === 'fit' ? 'contain' : ''}" src="${img(full(p.cover.images[0]))}" alt="" loading="lazy" decoding="async"><span>${esc(p.title)}</span></a></li>`).join('')}</ol>
   <p><button type="button" data-step="-1" aria-label="Previous project">${arrow}</button><span role="status" data-at>1 of ${list.length}</span><button type="button" data-step="1" aria-label="Next project">${arrow}</button></p></div>`; };
 const rows = () => `<ul class="svc">${site.disciplines.map(d => `<li><a href="${to(`services/${d.id}/`)}">${icon(d.picture, 'mid')}<b>${esc(d.name)}</b><span>${d.services.map(esc).join(', ')}</span><span class="ring">${arrow}</span></a></li>`).join('')}</ul>`;
