@@ -46,7 +46,7 @@ collections:
     fields:
       - { name: title, label: Title, widget: string }
       - { name: show, label: Show on the site, widget: boolean, default: false, required: false, hint: Leave this off until the project is ready. }
-      - { name: featured, label: Feature on the home page, widget: boolean, default: false, required: false }
+      - { name: featured, label: Show first on the home page, widget: boolean, default: false, required: false, hint: 'The home page shows nine projects. Ticked ones come first, then the rest in order.' }
       - { name: summary, label: One-line summary, widget: string, required: false }
       - name: disciplines
         label: Disciplines
@@ -206,8 +206,8 @@ singletons:
         fields:
           - { name: label, label: Name, widget: string }
           - { name: url, label: Address, widget: string, type: url }
-      - { name: accent, label: Dark background, widget: color, hint: 'Behind the top of every page. Keep it near black so the words stay easy to read.' }
-      - { name: highlight, label: Highlight colour, widget: color, hint: 'The jagged line, the typing dot and buttons under the pointer.' }
+      - { name: accent, label: Page background, widget: color, hint: 'Keep it very light so the words stay easy to read.' }
+      - { name: highlight, label: Highlight colour, widget: color, hint: 'The hero, the icons, buttons and the blue words in headings.' }
       - { name: url, label: Website address, widget: string, type: url }
       - { name: description, label: Description for search engines, widget: text, required: false }
       - { name: shareImage, label: Image shown when the site is shared, widget: image, required: false, hint: 1200 by 630 pixels works best. }
@@ -216,9 +216,11 @@ singletons:
     icon: home
     file: content/home.json
     fields:
-      - { name: verb, label: Word after the name in the headline, widget: string, hint: 'For example "makes", as in Haropis makes brands.' }
+      - { name: heroStart, label: First line of the headline, widget: string, hint: 'The second line changes. Its words come from each discipline.' }
       - { name: button, label: Headline button, widget: string }
-      - { name: workHeading, label: Work heading, widget: string }
+      - { name: button2, label: Headline link, widget: string }
+      - { name: statement, label: Large statement, widget: text, required: false, hint: One or two sentences. The words fill in as the page scrolls. }
+      - { name: workHeading, label: Work heading, widget: string, hint: 'In any heading, put *asterisks* round the words to set in blue.' }
       - { name: workText, label: Work page introduction, widget: string, required: false }
       - { name: servicesHeading, label: Disciplines heading, widget: string }
       - { name: introHeading, label: Introduction heading, widget: string }
